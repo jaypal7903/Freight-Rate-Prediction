@@ -1,0 +1,15 @@
+# CPython 3.12. Numerical versions match the frozen model and supplied scorer.
+catboost==1.2.10
+joblib==1.6.0
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==2.3.3
+scikit-learn==1.10.0
+scipy==1.18.1
+threadpoolctl==3.8.0
+xgboost==3.2.0
+
+# Execute and inspect the notebooks. Tests use the standard-library unittest.
+ipykernel==7.2.0
+nbconvert==7.17.0
+nbformat==5.10.4
