@@ -1,0 +1,4347 @@
+{
+  "scope": {
+    "holdout_start": "2025-09-01",
+    "eligible_target_rows": 38477,
+    "locked_rows": 9523,
+    "invalid_or_missing_eligible_targets": 0,
+    "eligible_non_numeric_or_missing_targets": 0,
+    "eligible_zero_targets": 0,
+    "eligible_negative_targets": 0,
+    "eligible_invalid_distances": 0,
+    "target_rows_analyzed": 38477
+  },
+  "headers": {
+    "train-test.csv": [
+      "load_id",
+      "pickup",
+      "delivery",
+      "pickup_lat",
+      "pickup_lon",
+      "delivery_lat",
+      "delivery_lon",
+      "distance",
+      "equipment",
+      "weight",
+      "date",
+      "market_index",
+      "quote_signal",
+      "posted_rate"
+    ],
+    "validation.csv": [
+      "load_id",
+      "pickup",
+      "delivery",
+      "pickup_lat",
+      "pickup_lon",
+      "delivery_lat",
+      "delivery_lon",
+      "distance",
+      "equipment",
+      "weight",
+      "date",
+      "market_index",
+      "quote_signal"
+    ],
+    "december-chart-inputs.csv": [
+      "pickup",
+      "delivery",
+      "distance",
+      "equipment",
+      "weight",
+      "date",
+      "predicted_rate"
+    ]
+  },
+  "raw_shapes": {
+    "train-test.csv": [
+      48000,
+      14
+    ],
+    "validation.csv": [
+      12000,
+      13
+    ],
+    "december-chart-inputs.csv": [
+      31,
+      7
+    ]
+  },
+  "quality": {
+    "full_development": {
+      "feature_shape_including_id": [
+        48000,
+        13
+      ],
+      "dtypes": {
+        "load_id": "str",
+        "pickup": "str",
+        "delivery": "str",
+        "pickup_lat": "float64",
+        "pickup_lon": "float64",
+        "delivery_lat": "float64",
+        "delivery_lon": "float64",
+        "distance": "float64",
+        "equipment": "str",
+        "weight": "float64",
+        "date": "datetime64[us]",
+        "market_index": "float64",
+        "quote_signal": "float64"
+      },
+      "missing": {
+        "load_id": 0,
+        "pickup": 0,
+        "delivery": 0,
+        "pickup_lat": 0,
+        "pickup_lon": 0,
+        "delivery_lat": 0,
+        "delivery_lon": 0,
+        "distance": 0,
+        "equipment": 0,
+        "weight": 300,
+        "date": 0,
+        "market_index": 374,
+        "quote_signal": 0
+      },
+      "missing_patterns": {
+        "complete": 47327,
+        "market_index": 373,
+        "weight": 299,
+        "weight+market_index": 1
+      },
+      "duplicate_id_rows": 0,
+      "duplicate_feature_rows": 0,
+      "nonfinite_present": {
+        "pickup_lat": 0,
+        "pickup_lon": 0,
+        "delivery_lat": 0,
+        "delivery_lon": 0,
+        "distance": 0,
+        "weight": 0,
+        "market_index": 0,
+        "quote_signal": 0
+      },
+      "negative_weight": 292,
+      "zero_weight": 0,
+      "weight_above_80000_screen": 0,
+      "nonpositive_distance": 0,
+      "same_city_rows": 0,
+      "coordinate_out_of_bounds": {
+        "pickup_lat": 0,
+        "pickup_lon": 0,
+        "delivery_lat": 0,
+        "delivery_lon": 0
+      },
+      "first_date": "2025-01-01",
+      "last_date": "2025-10-31",
+      "unique_dates": 304,
+      "invalid_or_missing_date": 0,
+      "days_missing_inside_observed_range": 0,
+      "equipment_share": {
+        "Dry Van": 0.5667083333333334,
+        "Reefer": 0.2509375,
+        "Flatbed": 0.18235416666666668
+      },
+      "numeric": {
+        "distance": {
+          "n": 48000,
+          "mean": 1135.8566541666667,
+          "sd": 728.5644163845357,
+          "min": 70.0,
+          "p01": 121.899,
+          "p10": 328.2,
+          "p25": 550.4,
+          "median": 953.3,
+          "p75": 1645.525,
+          "p90": 2216.2099999999996,
+          "p99": 3029.304000000001,
+          "max": 3439.8
+        },
+        "weight": {
+          "n": 47700,
+          "mean": 31028.844004192873,
+          "sd": 9391.440619602112,
+          "min": -47500.0,
+          "p01": 9801.96,
+          "p10": 20831.800000000003,
+          "p25": 25800.0,
+          "median": 31436.5,
+          "p75": 37018.0,
+          "p90": 41886.0,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 47626,
+          "mean": 1.0833867156595136,
+          "sd": 0.16809091579446153,
+          "min": 0.67639,
+          "p01": 0.7828875,
+          "p10": 0.87144,
+          "p25": 0.94967,
+          "median": 1.0558,
+          "p75": 1.21959,
+          "p90": 1.3330950000000001,
+          "p99": 1.4071850000000001,
+          "max": 1.46778
+        },
+        "quote_signal": {
+          "n": 48000,
+          "mean": 2.0624678412499997,
+          "sd": 0.29139139082151877,
+          "min": 0.69228,
+          "p01": 1.3046567,
+          "p10": 1.7350590000000001,
+          "p25": 1.89103,
+          "median": 2.05575,
+          "p75": 2.221685,
+          "p90": 2.403177,
+          "p99": 2.8839514000000004,
+          "max": 3.61035
+        }
+      }
+    },
+    "final_validation": {
+      "feature_shape_including_id": [
+        12000,
+        13
+      ],
+      "dtypes": {
+        "load_id": "str",
+        "pickup": "str",
+        "delivery": "str",
+        "pickup_lat": "float64",
+        "pickup_lon": "float64",
+        "delivery_lat": "float64",
+        "delivery_lon": "float64",
+        "distance": "float64",
+        "equipment": "str",
+        "weight": "float64",
+        "date": "datetime64[us]",
+        "market_index": "float64",
+        "quote_signal": "float64"
+      },
+      "missing": {
+        "load_id": 0,
+        "pickup": 0,
+        "delivery": 0,
+        "pickup_lat": 0,
+        "pickup_lon": 0,
+        "delivery_lat": 0,
+        "delivery_lon": 0,
+        "distance": 0,
+        "equipment": 0,
+        "weight": 165,
+        "date": 0,
+        "market_index": 249,
+        "quote_signal": 0
+      },
+      "missing_patterns": {
+        "complete": 11591,
+        "market_index": 244,
+        "weight": 160,
+        "weight+market_index": 5
+      },
+      "duplicate_id_rows": 0,
+      "duplicate_feature_rows": 0,
+      "nonfinite_present": {
+        "pickup_lat": 0,
+        "pickup_lon": 0,
+        "delivery_lat": 0,
+        "delivery_lon": 0,
+        "distance": 0,
+        "weight": 0,
+        "market_index": 0,
+        "quote_signal": 0
+      },
+      "negative_weight": 145,
+      "zero_weight": 0,
+      "weight_above_80000_screen": 0,
+      "nonpositive_distance": 0,
+      "same_city_rows": 0,
+      "coordinate_out_of_bounds": {
+        "pickup_lat": 0,
+        "pickup_lon": 0,
+        "delivery_lat": 0,
+        "delivery_lon": 0
+      },
+      "first_date": "2025-11-01",
+      "last_date": "2025-12-31",
+      "unique_dates": 61,
+      "invalid_or_missing_date": 0,
+      "days_missing_inside_observed_range": 0,
+      "equipment_share": {
+        "Dry Van": 0.565,
+        "Reefer": 0.25425,
+        "Flatbed": 0.18075
+      },
+      "numeric": {
+        "distance": {
+          "n": 12000,
+          "mean": 1141.7730999999999,
+          "sd": 732.3337965360142,
+          "min": 70.0,
+          "p01": 119.394,
+          "p10": 328.3,
+          "p25": 556.1,
+          "median": 953.6,
+          "p75": 1670.5,
+          "p90": 2225.17,
+          "p99": 3014.106,
+          "max": 3325.7
+        },
+        "weight": {
+          "n": 11835,
+          "mean": 30506.636248415714,
+          "sd": 10572.590450050211,
+          "min": -47500.0,
+          "p01": -24820.66,
+          "p10": 20404.6,
+          "p25": 25493.0,
+          "median": 31193.0,
+          "p75": 36843.5,
+          "p90": 41726.6,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 11751,
+          "mean": 0.9269130491022041,
+          "sd": 0.07410947509872519,
+          "min": 0.72361,
+          "p01": 0.79098,
+          "p10": 0.829,
+          "p25": 0.86388,
+          "median": 0.9229,
+          "p75": 0.992355,
+          "p90": 1.02504,
+          "p99": 1.065755,
+          "max": 1.09895
+        },
+        "quote_signal": {
+          "n": 12000,
+          "mean": 2.0513338391666665,
+          "sd": 0.21980403310695487,
+          "min": 1.23476,
+          "p01": 1.5421993,
+          "p10": 1.772556,
+          "p25": 1.9034674999999999,
+          "median": 2.05123,
+          "p75": 2.20003,
+          "p90": 2.335263,
+          "p99": 2.5641293000000003,
+          "max": 2.89635
+        }
+      }
+    }
+  },
+  "shared_id_count": 0,
+  "geography": {
+    "full_development": {
+      "cities": 64,
+      "cities_with_multiple_exact_pairs": {},
+      "coordinate_pairs_shared_by_cities": 0,
+      "rows_distance_below_95pct_of_great_circle": 0,
+      "rows_with_zero_great_circle_distance": 0
+    },
+    "final_validation": {
+      "cities": 72,
+      "cities_with_multiple_exact_pairs": {},
+      "coordinate_pairs_shared_by_cities": 0,
+      "rows_distance_below_95pct_of_great_circle": 0,
+      "rows_with_zero_great_circle_distance": 0
+    },
+    "combined": {
+      "cities": 72,
+      "cities_with_multiple_exact_pairs": {},
+      "coordinate_pairs_shared_by_cities": 0,
+      "rows_distance_below_95pct_of_great_circle": 0,
+      "rows_with_zero_great_circle_distance": 0
+    }
+  },
+  "support": {
+    "final_vs_full_development": {
+      "rows": 12000,
+      "absent_cities_either_role": [
+        "Allentown",
+        "Charlotte",
+        "Chicago",
+        "Jackson",
+        "Knoxville",
+        "Laredo",
+        "Norfolk",
+        "San Diego"
+      ],
+      "unseen_pickup_role": {
+        "Jackson": 118,
+        "Knoxville": 93,
+        "Allentown": 90,
+        "Laredo": 89,
+        "Norfolk": 88,
+        "Charlotte": 88,
+        "San Diego": 84,
+        "Chicago": 75
+      },
+      "unseen_delivery_role": {
+        "San Diego": 107,
+        "Laredo": 106,
+        "Chicago": 104,
+        "Charlotte": 88,
+        "Norfolk": 84,
+        "Allentown": 81,
+        "Knoxville": 77,
+        "Jackson": 75
+      },
+      "rows_either_role_unseen": 1447,
+      "rows_either_city_absent": 1447,
+      "rows_unseen_directional_lane": 1461,
+      "distinct_directional_lanes": 4214,
+      "distinct_unseen_directional_lanes": 736,
+      "rows_unseen_lane_with_both_cities_known": 14
+    },
+    "final_vs_jan_aug": {
+      "rows": 12000,
+      "absent_cities_either_role": [
+        "Allentown",
+        "Charlotte",
+        "Chicago",
+        "Jackson",
+        "Knoxville",
+        "Laredo",
+        "Norfolk",
+        "San Diego"
+      ],
+      "unseen_pickup_role": {
+        "Jackson": 118,
+        "Knoxville": 93,
+        "Allentown": 90,
+        "Laredo": 89,
+        "Norfolk": 88,
+        "Charlotte": 88,
+        "San Diego": 84,
+        "Chicago": 75
+      },
+      "unseen_delivery_role": {
+        "San Diego": 107,
+        "Laredo": 106,
+        "Chicago": 104,
+        "Charlotte": 88,
+        "Norfolk": 84,
+        "Allentown": 81,
+        "Knoxville": 77,
+        "Jackson": 75
+      },
+      "rows_either_role_unseen": 1447,
+      "rows_either_city_absent": 1447,
+      "rows_unseen_directional_lane": 1474,
+      "distinct_directional_lanes": 4214,
+      "distinct_unseen_directional_lanes": 743,
+      "rows_unseen_lane_with_both_cities_known": 27
+    },
+    "holdout_vs_jan_aug": {
+      "rows": 9523,
+      "absent_cities_either_role": [],
+      "unseen_pickup_role": {},
+      "unseen_delivery_role": {},
+      "rows_either_role_unseen": 0,
+      "rows_either_city_absent": 0,
+      "rows_unseen_directional_lane": 21,
+      "distinct_directional_lanes": 3337,
+      "distinct_unseen_directional_lanes": 15,
+      "rows_unseen_lane_with_both_cities_known": 21
+    }
+  },
+  "december": {
+    "features": [
+      "pickup",
+      "delivery",
+      "distance",
+      "equipment",
+      "weight",
+      "date"
+    ],
+    "missing_validation_features": [
+      "delivery_lat",
+      "delivery_lon",
+      "market_index",
+      "pickup_lat",
+      "pickup_lon",
+      "quote_signal"
+    ],
+    "placeholder_count": 31,
+    "fixed_inputs": {
+      "pickup": "Lexington",
+      "delivery": "Fort Wayne",
+      "distance": 360,
+      "equipment": "Dry Van",
+      "weight": 32000
+    },
+    "distinct_fixed_rows": 1,
+    "jan_aug_matching_lane": 26,
+    "jan_aug_matching_lane_equipment": 17
+  },
+  "monthly_features": {
+    "2025-01": {
+      "rows": 4918,
+      "numeric": {
+        "distance": {
+          "n": 4918,
+          "mean": 1139.564233428223,
+          "sd": 736.4727807118472,
+          "min": 70.0,
+          "p01": 133.672,
+          "p10": 326.37,
+          "p25": 542.975,
+          "median": 950.8499999999999,
+          "p75": 1636.125,
+          "p90": 2238.040000000001,
+          "p99": 3034.783,
+          "max": 3342.6
+        },
+        "weight": {
+          "n": 4884,
+          "mean": 30858.760032760034,
+          "sd": 9432.40159754395,
+          "min": -43143.0,
+          "p01": 9285.35,
+          "p10": 20487.4,
+          "p25": 25699.5,
+          "median": 31299.0,
+          "p75": 36843.25,
+          "p90": 41638.299999999996,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 4882,
+          "mean": 0.9266961122490781,
+          "sd": 0.07786807041218738,
+          "min": 0.7325,
+          "p01": 0.7731497,
+          "p10": 0.8203750000000001,
+          "p25": 0.8603375,
+          "median": 0.9329050000000001,
+          "p75": 0.9911775,
+          "p90": 1.024777,
+          "p99": 1.0688447,
+          "max": 1.11548
+        },
+        "quote_signal": {
+          "n": 4918,
+          "mean": 2.068436260675071,
+          "sd": 0.2503346686075269,
+          "min": 1.56417,
+          "p01": 1.6475803999999998,
+          "p10": 1.7841360000000002,
+          "p25": 1.8872274999999998,
+          "median": 2.028715,
+          "p75": 2.20553,
+          "p90": 2.412916,
+          "p99": 2.7873279999999996,
+          "max": 3.36465
+        }
+      },
+      "equipment_share": {
+        "Dry Van": 0.5748271655144368,
+        "Reefer": 0.2433916226108174,
+        "Flatbed": 0.18178121187474583
+      },
+      "nonpositive_weight": 31,
+      "distinct_pickups": 64,
+      "distinct_deliveries": 64,
+      "distinct_lanes": 2612
+    },
+    "2025-02": {
+      "rows": 4337,
+      "numeric": {
+        "distance": {
+          "n": 4337,
+          "mean": 1136.7941203596956,
+          "sd": 711.1067351060005,
+          "min": 70.0,
+          "p01": 117.632,
+          "p10": 341.62,
+          "p25": 569.8,
+          "median": 966.3,
+          "p75": 1644.7,
+          "p90": 2193.6000000000004,
+          "p99": 2979.612000000001,
+          "max": 3360.1
+        },
+        "weight": {
+          "n": 4304,
+          "mean": 30931.563661710035,
+          "sd": 9663.962791613209,
+          "min": -47500.0,
+          "p01": 9229.08,
+          "p10": 20897.3,
+          "p25": 25734.0,
+          "median": 31360.5,
+          "p75": 36816.75,
+          "p90": 41867.3,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 4301,
+          "mean": 0.9959967193675889,
+          "sd": 0.08337498014812396,
+          "min": 0.80163,
+          "p01": 0.84244,
+          "p10": 0.8863,
+          "p25": 0.92446,
+          "median": 0.99313,
+          "p75": 1.06825,
+          "p90": 1.1068,
+          "p99": 1.15497,
+          "max": 1.18818
+        },
+        "quote_signal": {
+          "n": 4337,
+          "mean": 2.0971300230574133,
+          "sd": 0.2516785837475214,
+          "min": 1.5771,
+          "p01": 1.6730592,
+          "p10": 1.813134,
+          "p25": 1.91597,
+          "median": 2.0604,
+          "p75": 2.23003,
+          "p90": 2.439854,
+          "p99": 2.8963500000000004,
+          "max": 3.19627
+        }
+      },
+      "equipment_share": {
+        "Dry Van": 0.5658289139958497,
+        "Reefer": 0.25455383905925755,
+        "Flatbed": 0.17961724694489278
+      },
+      "nonpositive_weight": 30,
+      "distinct_pickups": 64,
+      "distinct_deliveries": 64,
+      "distinct_lanes": 2470
+    },
+    "2025-03": {
+      "rows": 5036,
+      "numeric": {
+        "distance": {
+          "n": 5036,
+          "mean": 1142.7523232724384,
+          "sd": 735.8684464759519,
+          "min": 70.0,
+          "p01": 121.345,
+          "p10": 331.0,
+          "p25": 550.4,
+          "median": 954.5999999999999,
+          "p75": 1662.65,
+          "p90": 2232.95,
+          "p99": 3028.66,
+          "max": 3439.8
+        },
+        "weight": {
+          "n": 5000,
+          "mean": 30850.2598,
+          "sd": 9700.96879542543,
+          "min": -47500.0,
+          "p01": 8235.93,
+          "p10": 20691.9,
+          "p25": 25676.5,
+          "median": 31341.5,
+          "p75": 36805.25,
+          "p90": 41894.1,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 4992,
+          "mean": 1.072879765625,
+          "sd": 0.08025831467417545,
+          "min": 0.85244,
+          "p01": 0.9204475,
+          "p10": 0.9710840000000001,
+          "p25": 1.007895,
+          "median": 1.06485,
+          "p75": 1.141315,
+          "p90": 1.182639,
+          "p99": 1.2303736,
+          "max": 1.26966
+        },
+        "quote_signal": {
+          "n": 5036,
+          "mean": 2.179538661636219,
+          "sd": 0.2729023945618156,
+          "min": 1.60423,
+          "p01": 1.727773,
+          "p10": 1.86815,
+          "p25": 1.9781675,
+          "median": 2.13958,
+          "p75": 2.33115,
+          "p90": 2.55201,
+          "p99": 2.9617234999999993,
+          "max": 3.45038
+        }
+      },
+      "equipment_share": {
+        "Dry Van": 0.5589753772835584,
+        "Reefer": 0.2561556791104051,
+        "Flatbed": 0.18486894360603653
+      },
+      "nonpositive_weight": 40,
+      "distinct_pickups": 64,
+      "distinct_deliveries": 64,
+      "distinct_lanes": 2658
+    },
+    "2025-04": {
+      "rows": 4819,
+      "numeric": {
+        "distance": {
+          "n": 4819,
+          "mean": 1137.3090267690393,
+          "sd": 728.1986925102428,
+          "min": 70.0,
+          "p01": 126.97999999999999,
+          "p10": 328.4,
+          "p25": 556.5,
+          "median": 956.6,
+          "p75": 1650.4,
+          "p90": 2216.3199999999997,
+          "p99": 3053.1939999999995,
+          "max": 3284.2
+        },
+        "weight": {
+          "n": 4799,
+          "mean": 31174.22879766618,
+          "sd": 9219.375831934984,
+          "min": -47500.0,
+          "p01": 10587.84,
+          "p10": 21174.2,
+          "p25": 25998.0,
+          "median": 31489.0,
+          "p75": 37228.5,
+          "p90": 41785.2,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 4788,
+          "mean": 1.2076491478696743,
+          "sd": 0.1002180387031018,
+          "min": 0.94852,
+          "p01": 1.0157053,
+          "p10": 1.066975,
+          "p25": 1.1313125,
+          "median": 1.207125,
+          "p75": 1.2822625,
+          "p90": 1.351365,
+          "p99": 1.3974119999999999,
+          "max": 1.43849
+        },
+        "quote_signal": {
+          "n": 4819,
+          "mean": 1.9633883523552604,
+          "sd": 0.2604236990897642,
+          "min": 0.83642,
+          "p01": 1.2370842,
+          "p10": 1.608944,
+          "p25": 1.81337,
+          "median": 2.00233,
+          "p75": 2.152375,
+          "p90": 2.2590339999999998,
+          "p99": 2.4106873999999996,
+          "max": 2.54833
+        }
+      },
+      "equipment_share": {
+        "Dry Van": 0.5654700145258352,
+        "Reefer": 0.24942934218717577,
+        "Flatbed": 0.185100643286989
+      },
+      "nonpositive_weight": 25,
+      "distinct_pickups": 64,
+      "distinct_deliveries": 64,
+      "distinct_lanes": 2554
+    },
+    "2025-05": {
+      "rows": 4913,
+      "numeric": {
+        "distance": {
+          "n": 4913,
+          "mean": 1135.9074699776104,
+          "sd": 724.9237959608552,
+          "min": 70.0,
+          "p01": 123.548,
+          "p10": 326.32,
+          "p25": 553.6,
+          "median": 953.0,
+          "p75": 1644.1,
+          "p90": 2195.4,
+          "p99": 3028.0600000000004,
+          "max": 3315.5
+        },
+        "weight": {
+          "n": 4891,
+          "mean": 30987.745655285216,
+          "sd": 9973.699711670064,
+          "min": -47500.0,
+          "p01": 8100.599999999999,
+          "p10": 20779.0,
+          "p25": 25770.5,
+          "median": 31495.0,
+          "p75": 37186.0,
+          "p90": 41986.0,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 4870,
+          "mean": 1.3014521519507187,
+          "sd": 0.07416314902656278,
+          "min": 1.1259,
+          "p01": 1.1618376000000001,
+          "p10": 1.199794,
+          "p25": 1.2371325,
+          "median": 1.304025,
+          "p75": 1.36445,
+          "p90": 1.39582,
+          "p99": 1.4365978000000001,
+          "max": 1.46778
+        },
+        "quote_signal": {
+          "n": 4913,
+          "mean": 1.9128285914919598,
+          "sd": 0.2658293622657984,
+          "min": 0.69228,
+          "p01": 1.1700864,
+          "p10": 1.545442,
+          "p25": 1.76552,
+          "median": 1.95692,
+          "p75": 2.10455,
+          "p90": 2.21533,
+          "p99": 2.3672139999999997,
+          "max": 2.49821
+        }
+      },
+      "equipment_share": {
+        "Dry Van": 0.5709342560553633,
+        "Reefer": 0.2454711988601669,
+        "Flatbed": 0.18359454508446976
+      },
+      "nonpositive_weight": 40,
+      "distinct_pickups": 64,
+      "distinct_deliveries": 64,
+      "distinct_lanes": 2623
+    },
+    "2025-06": {
+      "rows": 4783,
+      "numeric": {
+        "distance": {
+          "n": 4783,
+          "mean": 1132.9695379468951,
+          "sd": 731.2514978113725,
+          "min": 70.0,
+          "p01": 115.382,
+          "p10": 321.8,
+          "p25": 553.1,
+          "median": 950.7,
+          "p75": 1656.4499999999998,
+          "p90": 2204.28,
+          "p99": 3035.7420000000006,
+          "max": 3362.3
+        },
+        "weight": {
+          "n": 4751,
+          "mean": 30930.28183540307,
+          "sd": 9275.734248884048,
+          "min": -47500.0,
+          "p01": 10419.5,
+          "p10": 20684.0,
+          "p25": 25779.5,
+          "median": 31405.0,
+          "p75": 36784.5,
+          "p90": 41681.0,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 4741,
+          "mean": 1.280315676017718,
+          "sd": 0.076005884738246,
+          "min": 1.08529,
+          "p01": 1.146124,
+          "p10": 1.18289,
+          "p25": 1.21389,
+          "median": 1.27513,
+          "p75": 1.34797,
+          "p90": 1.38219,
+          "p99": 1.424722,
+          "max": 1.46126
+        },
+        "quote_signal": {
+          "n": 4783,
+          "mean": 2.2960069307965716,
+          "sd": 0.28888859260861455,
+          "min": 1.72372,
+          "p01": 1.8223468,
+          "p10": 1.97025,
+          "p25": 2.08519,
+          "median": 2.24699,
+          "p75": 2.457655,
+          "p90": 2.6982160000000004,
+          "p99": 3.14059,
+          "max": 3.61035
+        }
+      },
+      "equipment_share": {
+        "Dry Van": 0.567426301484424,
+        "Reefer": 0.2563244825423375,
+        "Flatbed": 0.17624921597323856
+      },
+      "nonpositive_weight": 30,
+      "distinct_pickups": 64,
+      "distinct_deliveries": 64,
+      "distinct_lanes": 2612
+    },
+    "2025-07": {
+      "rows": 4912,
+      "numeric": {
+        "distance": {
+          "n": 4912,
+          "mean": 1130.5076140065148,
+          "sd": 717.8845977412004,
+          "min": 70.0,
+          "p01": 126.62,
+          "p10": 328.64000000000004,
+          "p25": 548.275,
+          "median": 955.7,
+          "p75": 1643.8,
+          "p90": 2182.5900000000006,
+          "p99": 2967.782000000001,
+          "max": 3354.0
+        },
+        "weight": {
+          "n": 4883,
+          "mean": 31218.016997747287,
+          "sd": 8968.701748501975,
+          "min": -47500.0,
+          "p01": 11817.62,
+          "p10": 20922.0,
+          "p25": 25934.0,
+          "median": 31686.0,
+          "p75": 37115.0,
+          "p90": 41778.0,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 4876,
+          "mean": 1.200892657916325,
+          "sd": 0.11603645245317804,
+          "min": 0.87673,
+          "p01": 0.9231775,
+          "p10": 1.02065,
+          "p25": 1.129305,
+          "median": 1.2121,
+          "p75": 1.3002,
+          "p90": 1.3382749999999999,
+          "p99": 1.378865,
+          "max": 1.41622
+        },
+        "quote_signal": {
+          "n": 4912,
+          "mean": 1.922996532980456,
+          "sd": 0.26514677685795585,
+          "min": 0.71958,
+          "p01": 1.1541298,
+          "p10": 1.5682820000000002,
+          "p25": 1.7717275,
+          "median": 1.96338,
+          "p75": 2.1182725,
+          "p90": 2.223675,
+          "p99": 2.3744701000000004,
+          "max": 2.49072
+        }
+      },
+      "equipment_share": {
+        "Dry Van": 0.5704397394136808,
+        "Reefer": 0.25,
+        "Flatbed": 0.17956026058631921
+      },
+      "nonpositive_weight": 22,
+      "distinct_pickups": 64,
+      "distinct_deliveries": 64,
+      "distinct_lanes": 2583
+    },
+    "2025-08": {
+      "rows": 4759,
+      "numeric": {
+        "distance": {
+          "n": 4759,
+          "mean": 1132.002101281782,
+          "sd": 724.7991527479064,
+          "min": 70.0,
+          "p01": 115.958,
+          "p10": 324.48,
+          "p25": 551.05,
+          "median": 957.1,
+          "p75": 1637.85,
+          "p90": 2205.02,
+          "p99": 3008.8240000000005,
+          "max": 3317.1
+        },
+        "weight": {
+          "n": 4730,
+          "mean": 30979.97420718816,
+          "sd": 8786.143978802731,
+          "min": -47500.0,
+          "p01": 10600.85,
+          "p10": 20873.9,
+          "p25": 25637.25,
+          "median": 31168.5,
+          "p75": 36871.75,
+          "p90": 41909.80000000001,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 4726,
+          "mean": 0.9814802052475666,
+          "sd": 0.07795966471826517,
+          "min": 0.76273,
+          "p01": 0.825065,
+          "p10": 0.87619,
+          "p25": 0.9184875,
+          "median": 0.98234,
+          "p75": 1.04792,
+          "p90": 1.08217,
+          "p99": 1.1277325,
+          "max": 1.17801
+        },
+        "quote_signal": {
+          "n": 4759,
+          "mean": 2.0521998108846398,
+          "sd": 0.2226623767233182,
+          "min": 1.25979,
+          "p01": 1.5332518000000002,
+          "p10": 1.763908,
+          "p25": 1.899955,
+          "median": 2.05223,
+          "p75": 2.202405,
+          "p90": 2.3410100000000003,
+          "p99": 2.5543268000000006,
+          "max": 2.88062
+        }
+      },
+      "equipment_share": {
+        "Dry Van": 0.5673460811094768,
+        "Reefer": 0.25194368564824543,
+        "Flatbed": 0.18071023324227778
+      },
+      "nonpositive_weight": 15,
+      "distinct_pickups": 64,
+      "distinct_deliveries": 64,
+      "distinct_lanes": 2574
+    },
+    "2025-09": {
+      "rows": 4670,
+      "numeric": {
+        "distance": {
+          "n": 4670,
+          "mean": 1144.8687366167023,
+          "sd": 742.4007024812585,
+          "min": 70.0,
+          "p01": 126.514,
+          "p10": 329.49,
+          "p25": 545.225,
+          "median": 954.4,
+          "p75": 1650.625,
+          "p90": 2244.7200000000003,
+          "p99": 3079.0640000000017,
+          "max": 3387.5
+        },
+        "weight": {
+          "n": 4637,
+          "mean": 31346.65300841061,
+          "sd": 9273.341862191532,
+          "min": -45221.0,
+          "p01": 10755.24,
+          "p10": 21017.8,
+          "p25": 26086.0,
+          "median": 31768.0,
+          "p75": 37555.0,
+          "p90": 42273.4,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 4639,
+          "mean": 0.893038579435223,
+          "sd": 0.07977071664065198,
+          "min": 0.67639,
+          "p01": 0.7422466,
+          "p10": 0.788952,
+          "p25": 0.82755,
+          "median": 0.88781,
+          "p75": 0.961295,
+          "p90": 1.000282,
+          "p99": 1.0444818,
+          "max": 1.09097
+        },
+        "quote_signal": {
+          "n": 4670,
+          "mean": 2.1997849914346896,
+          "sd": 0.2798644015315704,
+          "min": 1.6356,
+          "p01": 1.7353914,
+          "p10": 1.87902,
+          "p25": 1.9917125,
+          "median": 2.15975,
+          "p75": 2.358665,
+          "p90": 2.5793470000000003,
+          "p99": 3.0415964,
+          "max": 3.49659
+        }
+      },
+      "equipment_share": {
+        "Dry Van": 0.5599571734475375,
+        "Reefer": 0.2576017130620985,
+        "Flatbed": 0.18244111349036402
+      },
+      "nonpositive_weight": 26,
+      "distinct_pickups": 64,
+      "distinct_deliveries": 64,
+      "distinct_lanes": 2524
+    },
+    "2025-10": {
+      "rows": 4853,
+      "numeric": {
+        "distance": {
+          "n": 4853,
+          "mean": 1125.9794766124048,
+          "sd": 731.1316035529484,
+          "min": 70.0,
+          "p01": 111.364,
+          "p10": 324.78000000000003,
+          "p25": 539.8,
+          "median": 937.3,
+          "p75": 1620.0,
+          "p90": 2233.78,
+          "p99": 3029.8879999999986,
+          "max": 3396.6
+        },
+        "weight": {
+          "n": 4821,
+          "mean": 31017.980501970545,
+          "sd": 9551.548655125931,
+          "min": -43951.0,
+          "p01": 9073.2,
+          "p10": 20651.0,
+          "p25": 25765.0,
+          "median": 31447.0,
+          "p75": 37032.0,
+          "p90": 42006.0,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 4811,
+          "mean": 0.9575017418416131,
+          "sd": 0.07138990321436947,
+          "min": 0.78676,
+          "p01": 0.8172780000000001,
+          "p10": 0.86149,
+          "p25": 0.899095,
+          "median": 0.95818,
+          "p75": 1.0186,
+          "p90": 1.05077,
+          "p99": 1.091438,
+          "max": 1.14113
+        },
+        "quote_signal": {
+          "n": 4853,
+          "mean": 1.942758493715228,
+          "sd": 0.2692398413926412,
+          "min": 0.7062,
+          "p01": 1.1503952,
+          "p10": 1.5810980000000001,
+          "p25": 1.79924,
+          "median": 1.98584,
+          "p75": 2.13617,
+          "p90": 2.2434979999999998,
+          "p99": 2.3926491999999997,
+          "max": 2.50508
+        }
+      },
+      "equipment_share": {
+        "Dry Van": 0.565629507521121,
+        "Reefer": 0.24520914898001236,
+        "Flatbed": 0.18916134349886668
+      },
+      "nonpositive_weight": 33,
+      "distinct_pickups": 64,
+      "distinct_deliveries": 64,
+      "distinct_lanes": 2598
+    },
+    "2025-11": {
+      "rows": 5836,
+      "numeric": {
+        "distance": {
+          "n": 5836,
+          "mean": 1144.2316655243317,
+          "sd": 736.4823432582356,
+          "min": 70.0,
+          "p01": 120.64,
+          "p10": 326.05,
+          "p25": 550.1750000000001,
+          "median": 959.9,
+          "p75": 1672.5500000000002,
+          "p90": 2242.9,
+          "p99": 3012.6799999999994,
+          "max": 3325.7
+        },
+        "weight": {
+          "n": 5754,
+          "mean": 30508.770594369136,
+          "sd": 10705.726636368574,
+          "min": -47500.0,
+          "p01": -25418.07,
+          "p10": 20236.8,
+          "p25": 25434.25,
+          "median": 31313.0,
+          "p75": 36940.75,
+          "p90": 42070.1,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 5721,
+          "mean": 0.9187161195595177,
+          "sd": 0.07391000871956087,
+          "min": 0.72361,
+          "p01": 0.785612,
+          "p10": 0.82313,
+          "p25": 0.85513,
+          "median": 0.91229,
+          "p75": 0.9851,
+          "p90": 1.0174,
+          "p99": 1.059522,
+          "max": 1.0877
+        },
+        "quote_signal": {
+          "n": 5836,
+          "mean": 2.055298032899246,
+          "sd": 0.2203358509953234,
+          "min": 1.2915,
+          "p01": 1.5466255,
+          "p10": 1.7716850000000002,
+          "p25": 1.9084575,
+          "median": 2.05755,
+          "p75": 2.2042625,
+          "p90": 2.3403650000000003,
+          "p99": 2.565751499999999,
+          "max": 2.80638
+        }
+      },
+      "equipment_share": {
+        "Dry Van": 0.5620287868403016,
+        "Reefer": 0.2570253598355038,
+        "Flatbed": 0.18094585332419466
+      },
+      "nonpositive_weight": 76,
+      "distinct_pickups": 72,
+      "distinct_deliveries": 72,
+      "distinct_lanes": 3198
+    },
+    "2025-12": {
+      "rows": 6164,
+      "numeric": {
+        "distance": {
+          "n": 6164,
+          "mean": 1139.445360155743,
+          "sd": 728.4363486859077,
+          "min": 70.0,
+          "p01": 119.178,
+          "p10": 330.55,
+          "p25": 564.3,
+          "median": 947.1,
+          "p75": 1662.4,
+          "p90": 2210.06,
+          "p99": 3019.844,
+          "max": 3311.1
+        },
+        "weight": {
+          "n": 6081,
+          "mean": 30504.616674889,
+          "sd": 10445.931915084635,
+          "min": -47500.0,
+          "p01": -24079.999999999996,
+          "p10": 20519.0,
+          "p25": 25580.0,
+          "median": 31116.0,
+          "p75": 36800.0,
+          "p90": 41441.0,
+          "p99": 47500.0,
+          "max": 47500.0
+        },
+        "market_index": {
+          "n": 6030,
+          "mean": 0.934689936981758,
+          "sd": 0.0734635267666787,
+          "min": 0.76988,
+          "p01": 0.7985374,
+          "p10": 0.835956,
+          "p25": 0.87194,
+          "median": 0.931515,
+          "p75": 0.99971,
+          "p90": 1.0311700000000001,
+          "p99": 1.0705268,
+          "max": 1.09895
+        },
+        "quote_signal": {
+          "n": 6164,
+          "mean": 2.0475805889033096,
+          "sd": 0.21925114701833706,
+          "min": 1.23476,
+          "p01": 1.5386242,
+          "p10": 1.772902,
+          "p25": 1.89895,
+          "median": 2.0467500000000003,
+          "p75": 2.1956175,
+          "p90": 2.328492,
+          "p99": 2.5637031,
+          "max": 2.89635
+        }
+      },
+      "equipment_share": {
+        "Dry Van": 0.5678131083711876,
+        "Reefer": 0.2516223231667748,
+        "Flatbed": 0.18056456846203764
+      },
+      "nonpositive_weight": 69,
+      "distinct_pickups": 72,
+      "distinct_deliveries": 72,
+      "distinct_lanes": 3230
+    }
+  },
+  "jan_aug_target_analysis": {
+    "target": {
+      "n": 38477,
+      "mean": 2369.40951191621,
+      "sd": 1476.5028845399765,
+      "min": 57.22,
+      "p01": 326.99920000000003,
+      "p10": 801.002,
+      "p25": 1254.45,
+      "median": 2026.04,
+      "p75": 3329.34,
+      "p90": 4350.752,
+      "p99": 5968.611199999998,
+      "max": 25533.0
+    },
+    "rate_per_mile": {
+      "n": 38477,
+      "mean": 2.2105226640760085,
+      "sd": 0.5804035628640982,
+      "min": 0.33370919413341743,
+      "p01": 1.668820017828966,
+      "p10": 1.8653382711808388,
+      "p25": 1.982900820987072,
+      "median": 2.1411506730351713,
+      "p75": 2.339138349514563,
+      "p90": 2.5635124044764326,
+      "p99": 3.1609959068047817,
+      "max": 14.125293930727675
+    },
+    "relationships": {
+      "distance": {
+        "distance": 1.0,
+        "valid_weight": 0.0053733782852705405,
+        "quote_signal": -0.07175696883920497,
+        "posted_rate": 0.975921555388908,
+        "rate_per_mile": -0.7310279186768888
+      },
+      "valid_weight": {
+        "distance": 0.0053733782852705405,
+        "valid_weight": 1.0,
+        "quote_signal": 0.00976364098974462,
+        "posted_rate": 0.04383703498623781,
+        "rate_per_mile": 0.19473288636022837
+      },
+      "quote_signal": {
+        "distance": -0.07175696883920497,
+        "valid_weight": 0.00976364098974462,
+        "quote_signal": 1.0,
+        "posted_rate": -0.05678401300824475,
+        "rate_per_mile": 0.11296482451815748
+      },
+      "posted_rate": {
+        "distance": 0.975921555388908,
+        "valid_weight": 0.04383703498623781,
+        "quote_signal": -0.05678401300824475,
+        "posted_rate": 1.0,
+        "rate_per_mile": -0.6138595219792184
+      },
+      "rate_per_mile": {
+        "distance": -0.7310279186768888,
+        "valid_weight": 0.19473288636022837,
+        "quote_signal": 0.11296482451815748,
+        "posted_rate": -0.6138595219792184,
+        "rate_per_mile": 1.0
+      }
+    },
+    "quote_signal_by_month": {
+      "2025-01": {
+        "rows": 4918,
+        "posted_rate": {
+          "pairs": 4918,
+          "pearson": -0.5998794028557788,
+          "spearman": -0.710232935084584
+        },
+        "rate_per_mile": {
+          "pairs": 4918,
+          "pearson": 0.44670295035758156,
+          "spearman": 0.9625090917986934
+        }
+      },
+      "2025-02": {
+        "rows": 4337,
+        "posted_rate": {
+          "pairs": 4337,
+          "pearson": -0.6387865412640702,
+          "spearman": -0.6985772991225759
+        },
+        "rate_per_mile": {
+          "pairs": 4337,
+          "pearson": 0.4790422823156839,
+          "spearman": 0.9649753101314842
+        }
+      },
+      "2025-03": {
+        "rows": 5036,
+        "posted_rate": {
+          "pairs": 5036,
+          "pearson": -0.5952045530427105,
+          "spearman": -0.6680184869649657
+        },
+        "rate_per_mile": {
+          "pairs": 5036,
+          "pearson": 0.4858422022906781,
+          "spearman": 0.9701203547197976
+        }
+      },
+      "2025-04": {
+        "rows": 4819,
+        "posted_rate": {
+          "pairs": 4819,
+          "pearson": 0.6128483663659093,
+          "spearman": 0.6939037488601307
+        },
+        "rate_per_mile": {
+          "pairs": 4819,
+          "pearson": -0.47174215596030367,
+          "spearman": -0.9633980928353878
+        }
+      },
+      "2025-05": {
+        "rows": 4913,
+        "posted_rate": {
+          "pairs": 4913,
+          "pearson": 0.6238335632830571,
+          "spearman": 0.710103209991761
+        },
+        "rate_per_mile": {
+          "pairs": 4913,
+          "pearson": -0.4592295037448686,
+          "spearman": -0.9678736031405262
+        }
+      },
+      "2025-06": {
+        "rows": 4783,
+        "posted_rate": {
+          "pairs": 4783,
+          "pearson": -0.5801398062705319,
+          "spearman": -0.6693685622423046
+        },
+        "rate_per_mile": {
+          "pairs": 4783,
+          "pearson": 0.4766317214139115,
+          "spearman": 0.9680634873962062
+        }
+      },
+      "2025-07": {
+        "rows": 4912,
+        "posted_rate": {
+          "pairs": 4912,
+          "pearson": 0.6029802802877539,
+          "spearman": 0.6972145775214833
+        },
+        "rate_per_mile": {
+          "pairs": 4912,
+          "pearson": -0.4683451936162611,
+          "spearman": -0.9646275531526654
+        }
+      },
+      "2025-08": {
+        "rows": 4759,
+        "posted_rate": {
+          "pairs": 4759,
+          "pearson": 0.014834710660619057,
+          "spearman": 0.014841209479335142
+        },
+        "rate_per_mile": {
+          "pairs": 4759,
+          "pearson": -0.013595218943453589,
+          "spearman": -0.022430840803301568
+        }
+      }
+    },
+    "lanes_with_30_each_direction": 1,
+    "largest_directional_gaps": [
+      {
+        "pickup": "Columbia",
+        "delivery": "Oklahoma City",
+        "n": 32,
+        "miles": 1062.55,
+        "rate": 2335.1,
+        "rpm": 2.1977825452930206,
+        "rate_p25": 2219.1875,
+        "rate_p75": 2416.5474999999997,
+        "rpm_p25": 2.0958052869047865,
+        "rpm_p75": 2.2925357752159217,
+        "reverse_n": 30,
+        "reverse_rpm": 2.151801422879765,
+        "reverse_miles": 1068.1,
+        "absolute_rpm_gap": 0.045981122413255804
+      }
+    ],
+    "top_volume_lanes": [
+      {
+        "pickup": "Richmond",
+        "delivery": "Phoenix",
+        "n": 36,
+        "miles": 2711.0,
+        "rate": 5039.255,
+        "rpm": 1.8710938005734836,
+        "rate_p25": 4855.365,
+        "rate_p75": 5361.6825,
+        "rpm_p25": 1.7770187082924003,
+        "rpm_p75": 1.9852545859911708
+      },
+      {
+        "pickup": "Lexington",
+        "delivery": "Atlanta",
+        "n": 35,
+        "miles": 206.6,
+        "rate": 556.99,
+        "rpm": 2.6973550356052898,
+        "rate_p25": 534.395,
+        "rate_p75": 586.54,
+        "rpm_p25": 2.5484883878605453,
+        "rpm_p75": 2.817653455455371
+      },
+      {
+        "pickup": "Phoenix",
+        "delivery": "Shreveport",
+        "n": 34,
+        "miles": 1670.75,
+        "rate": 3528.25,
+        "rpm": 2.115285391718597,
+        "rate_p25": 3326.5875,
+        "rate_p75": 3704.2825000000003,
+        "rpm_p25": 1.982815738349514,
+        "rpm_p75": 2.2172797043914123
+      },
+      {
+        "pickup": "Columbia",
+        "delivery": "Oklahoma City",
+        "n": 32,
+        "miles": 1062.55,
+        "rate": 2335.1,
+        "rpm": 2.1977825452930206,
+        "rate_p25": 2219.1875,
+        "rate_p75": 2416.5474999999997,
+        "rpm_p25": 2.0958052869047865,
+        "rpm_p75": 2.2925357752159217
+      },
+      {
+        "pickup": "Shreveport",
+        "delivery": "Hartford",
+        "n": 32,
+        "miles": 1433.9,
+        "rate": 2805.85,
+        "rpm": 1.9733863155981046,
+        "rate_p25": 2725.465,
+        "rate_p75": 2997.4325,
+        "rpm_p25": 1.9131848760288597,
+        "rpm_p75": 2.083398662433827
+      },
+      {
+        "pickup": "Fort Wayne",
+        "delivery": "Bakersfield",
+        "n": 31,
+        "miles": 2099.9,
+        "rate": 4201.9,
+        "rpm": 1.9791486190675798,
+        "rate_p25": 3960.7799999999997,
+        "rate_p75": 4317.6849999999995,
+        "rpm_p25": 1.863884712244338,
+        "rpm_p75": 2.06380407206841
+      },
+      {
+        "pickup": "Fort Wayne",
+        "delivery": "Philadelphia",
+        "n": 31,
+        "miles": 793.7,
+        "rate": 1713.27,
+        "rpm": 2.1696823631195157,
+        "rate_p25": 1663.75,
+        "rate_p75": 1839.85,
+        "rpm_p25": 2.086837038479783,
+        "rpm_p75": 2.3271395007822395
+      },
+      {
+        "pickup": "Lexington",
+        "delivery": "Cincinnati",
+        "n": 31,
+        "miles": 132.5,
+        "rate": 377.1,
+        "rpm": 2.8209508460918613,
+        "rate_p25": 354.9,
+        "rate_p75": 398.21,
+        "rpm_p25": 2.6490302251016793,
+        "rpm_p75": 2.948912214168076
+      },
+      {
+        "pickup": "Richmond",
+        "delivery": "Oklahoma City",
+        "n": 31,
+        "miles": 1521.2,
+        "rate": 3106.68,
+        "rpm": 2.0112989500099054,
+        "rate_p25": 2980.9049999999997,
+        "rate_p75": 3277.59,
+        "rpm_p25": 1.9706928012104066,
+        "rpm_p75": 2.1633389746097227
+      },
+      {
+        "pickup": "Baton Rouge",
+        "delivery": "Columbia",
+        "n": 30,
+        "miles": 728.35,
+        "rate": 1631.625,
+        "rpm": 2.239585841852927,
+        "rate_p25": 1558.835,
+        "rate_p75": 1775.72,
+        "rpm_p25": 2.1388772734882022,
+        "rpm_p75": 2.43880874196
+      },
+      {
+        "pickup": "Fort Wayne",
+        "delivery": "Cincinnati",
+        "n": 30,
+        "miles": 360.04999999999995,
+        "rate": 853.625,
+        "rpm": 2.3720898061990585,
+        "rate_p25": 822.335,
+        "rate_p75": 912.0825,
+        "rpm_p25": 2.268045627505975,
+        "rpm_p75": 2.5229365516634057
+      },
+      {
+        "pickup": "Lexington",
+        "delivery": "Kansas City",
+        "n": 30,
+        "miles": 449.25,
+        "rate": 1029.195,
+        "rpm": 2.3011818086173603,
+        "rate_p25": 994.1475,
+        "rate_p75": 1071.725,
+        "rpm_p25": 2.2169599291738877,
+        "rpm_p75": 2.3836493674847987
+      },
+      {
+        "pickup": "Oklahoma City",
+        "delivery": "Columbia",
+        "n": 30,
+        "miles": 1068.1,
+        "rate": 2292.745,
+        "rpm": 2.151801422879765,
+        "rate_p25": 2234.355,
+        "rate_p75": 2466.8900000000003,
+        "rpm_p25": 2.1293573922259883,
+        "rpm_p75": 2.3032811846859205
+      },
+      {
+        "pickup": "Bakersfield",
+        "delivery": "Atlanta",
+        "n": 29,
+        "miles": 2042.6,
+        "rate": 4014.1,
+        "rpm": 1.9761057173678533,
+        "rate_p25": 3832.66,
+        "rate_p75": 4258.86,
+        "rpm_p25": 1.8952922559588565,
+        "rpm_p75": 2.0591113474834404
+      },
+      {
+        "pickup": "Bakersfield",
+        "delivery": "Hartford",
+        "n": 29,
+        "miles": 2872.1,
+        "rate": 5402.59,
+        "rpm": 1.8806383872322554,
+        "rate_p25": 5180.63,
+        "rate_p75": 5674.68,
+        "rpm_p25": 1.7709587288763216,
+        "rpm_p75": 1.9969467256264477
+      }
+    ],
+    "haul": [
+      {
+        "haul": "<250",
+        "n": 2162,
+        "miles": 186.64999999999998,
+        "rate": 506.59000000000003,
+        "rpm": 2.737381428027832,
+        "rate_p25": 381.65,
+        "rate_p75": 581.22,
+        "rpm_p25": 2.576394909816503,
+        "rpm_p75": 2.9114738938658276
+      },
+      {
+        "haul": "250\u2013499",
+        "n": 6036,
+        "miles": 383.0,
+        "rate": 920.5,
+        "rpm": 2.4191046834084347,
+        "rate_p25": 795.1175000000001,
+        "rate_p75": 1044.6125,
+        "rpm_p25": 2.28699096745472,
+        "rpm_p75": 2.5718506231733125
+      },
+      {
+        "haul": "500\u2013999",
+        "n": 12084,
+        "miles": 745.9,
+        "rate": 1630.02,
+        "rpm": 2.189816421199982,
+        "rate_p25": 1391.2775,
+        "rate_p75": 1866.9025000000001,
+        "rpm_p25": 2.0757180052184565,
+        "rpm_p75": 2.33102032601163
+      },
+      {
+        "haul": "1,000\u20131,499",
+        "n": 7247,
+        "miles": 1203.4,
+        "rate": 2513.49,
+        "rpm": 2.0757791994750656,
+        "rate_p25": 2281.685,
+        "rate_p75": 2769.075,
+        "rpm_p25": 1.9738669677265759,
+        "rpm_p75": 2.198447189118176
+      },
+      {
+        "haul": "1,500\u20131,999",
+        "n": 4934,
+        "miles": 1752.55,
+        "rate": 3514.11,
+        "rpm": 1.9988138539875067,
+        "rate_p25": 3268.2799999999997,
+        "rate_p75": 3776.585,
+        "rpm_p25": 1.9000723744397008,
+        "rpm_p75": 2.116912257377167
+      },
+      {
+        "haul": "2,000+",
+        "n": 6014,
+        "miles": 2317.9,
+        "rate": 4523.735000000001,
+        "rpm": 1.9087388256260176,
+        "rate_p25": 4136.3025,
+        "rate_p75": 5048.995,
+        "rpm_p25": 1.8163910070647808,
+        "rpm_p75": 2.021076679147227
+      }
+    ],
+    "equipment": [
+      {
+        "equipment": "Dry Van",
+        "n": 21842,
+        "miles": 959.4,
+        "rate": 1953.3899999999999,
+        "rpm": 2.0447135024459087,
+        "rate_p25": 1200.8600000000001,
+        "rate_p75": 3197.9625,
+        "rpm_p25": 1.91694569933491,
+        "rpm_p75": 2.2065644207275987
+      },
+      {
+        "equipment": "Flatbed",
+        "n": 6983,
+        "miles": 947.7,
+        "rate": 2082.26,
+        "rpm": 2.213186378035903,
+        "rate_p25": 1294.3049999999998,
+        "rate_p75": 3464.83,
+        "rpm_p25": 2.06983459994252,
+        "rpm_p75": 2.3985662891680177
+      },
+      {
+        "equipment": "Reefer",
+        "n": 9652,
+        "miles": 948.15,
+        "rate": 2186.25,
+        "rpm": 2.3102834291539587,
+        "rate_p25": 1354.905,
+        "rate_p75": 3569.8575,
+        "rpm_p25": 2.16416028881655,
+        "rpm_p75": 2.493479664649721
+      }
+    ],
+    "equipment_by_haul": [
+      {
+        "equipment": "Dry Van",
+        "haul": "<250",
+        "n": 1242,
+        "miles": 185.65,
+        "rate": 483.725,
+        "rpm": 2.6277655200323755,
+        "rate_p25": 360.9525,
+        "rate_p75": 557.2575,
+        "rpm_p25": 2.5038756216344096,
+        "rpm_p75": 2.7542970466738215
+      },
+      {
+        "equipment": "Dry Van",
+        "haul": "250\u2013499",
+        "n": 3395,
+        "miles": 383.4,
+        "rate": 883.2,
+        "rpm": 2.320187165775401,
+        "rate_p25": 766.51,
+        "rate_p75": 1003.29,
+        "rpm_p25": 2.2243441344390518,
+        "rpm_p75": 2.4224554264352705
+      },
+      {
+        "equipment": "Dry Van",
+        "haul": "500\u2013999",
+        "n": 6826,
+        "miles": 747.55,
+        "rate": 1561.25,
+        "rpm": 2.105445290634325,
+        "rate_p25": 1333.655,
+        "rate_p75": 1793.6525000000001,
+        "rpm_p25": 2.0202695385970224,
+        "rpm_p75": 2.189220678676298
+      },
+      {
+        "equipment": "Dry Van",
+        "haul": "1,000\u20131,499",
+        "n": 4127,
+        "miles": 1201.6,
+        "rate": 2401.41,
+        "rpm": 1.995181621540986,
+        "rate_p25": 2192.6099999999997,
+        "rate_p75": 2644.6,
+        "rpm_p25": 1.9261610117498447,
+        "rpm_p75": 2.0674665414995235
+      },
+      {
+        "equipment": "Dry Van",
+        "haul": "1,500\u20131,999",
+        "n": 2806,
+        "miles": 1750.0,
+        "rate": 3370.62,
+        "rpm": 1.9193637180466823,
+        "rate_p25": 3141.665,
+        "rate_p75": 3589.0275,
+        "rpm_p25": 1.8551372536560313,
+        "rpm_p75": 1.9909869635633382
+      },
+      {
+        "equipment": "Dry Van",
+        "haul": "2,000+",
+        "n": 3446,
+        "miles": 2315.2,
+        "rate": 4302.969999999999,
+        "rpm": 1.8391623361580436,
+        "rate_p25": 3982.0225,
+        "rate_p75": 4819.5975,
+        "rpm_p25": 1.7712851025983491,
+        "rpm_p75": 1.9036066749995528
+      },
+      {
+        "equipment": "Flatbed",
+        "haul": "<250",
+        "n": 385,
+        "miles": 188.3,
+        "rate": 533.63,
+        "rpm": 2.842816091954023,
+        "rate_p25": 400.5,
+        "rate_p75": 600.54,
+        "rpm_p25": 2.6998882057015092,
+        "rpm_p75": 2.974863387978142
+      },
+      {
+        "equipment": "Flatbed",
+        "haul": "250\u2013499",
+        "n": 1123,
+        "miles": 381.7,
+        "rate": 954.02,
+        "rpm": 2.511330362826225,
+        "rate_p25": 827.7950000000001,
+        "rate_p75": 1076.5,
+        "rpm_p25": 2.3964985929545746,
+        "rpm_p75": 2.6249900869354796
+      },
+      {
+        "equipment": "Flatbed",
+        "haul": "500\u2013999",
+        "n": 2205,
+        "miles": 741.7,
+        "rate": 1686.47,
+        "rpm": 2.2754227374242264,
+        "rate_p25": 1433.44,
+        "rate_p75": 1923.5,
+        "rpm_p25": 2.170790049207217,
+        "rpm_p75": 2.377631133671743
+      },
+      {
+        "equipment": "Flatbed",
+        "haul": "1,000\u20131,499",
+        "n": 1261,
+        "miles": 1203.3,
+        "rate": 2594.12,
+        "rpm": 2.1592611747321757,
+        "rate_p25": 2382.74,
+        "rate_p75": 2860.08,
+        "rpm_p25": 2.080149712605267,
+        "rpm_p75": 2.2390061131926644
+      },
+      {
+        "equipment": "Flatbed",
+        "haul": "1,500\u20131,999",
+        "n": 924,
+        "miles": 1754.9,
+        "rate": 3669.4399999999996,
+        "rpm": 2.0804550380830067,
+        "rate_p25": 3414.3275,
+        "rate_p75": 3890.525,
+        "rpm_p25": 2.003221927858325,
+        "rpm_p75": 2.1593987552401055
+      },
+      {
+        "equipment": "Flatbed",
+        "haul": "2,000+",
+        "n": 1085,
+        "miles": 2314.0,
+        "rate": 4629.83,
+        "rpm": 1.9818771863278122,
+        "rate_p25": 4283.63,
+        "rate_p75": 5257.12,
+        "rpm_p25": 1.912233974767427,
+        "rpm_p75": 2.056730540630498
+      },
+      {
+        "equipment": "Reefer",
+        "haul": "<250",
+        "n": 535,
+        "miles": 187.0,
+        "rate": 550.34,
+        "rpm": 2.9480088495575223,
+        "rate_p25": 412.435,
+        "rate_p75": 626.22,
+        "rpm_p25": 2.845488980745338,
+        "rpm_p75": 3.099823757876023
+      },
+      {
+        "equipment": "Reefer",
+        "haul": "250\u2013499",
+        "n": 1518,
+        "miles": 382.9,
+        "rate": 997.54,
+        "rpm": 2.626011038417748,
+        "rate_p25": 855.8425,
+        "rate_p75": 1132.28,
+        "rpm_p25": 2.5077921259648237,
+        "rpm_p75": 2.748408948470236
+      },
+      {
+        "equipment": "Reefer",
+        "haul": "500\u2013999",
+        "n": 3053,
+        "miles": 746.3,
+        "rate": 1761.5,
+        "rpm": 2.3770725854829036,
+        "rate_p25": 1513.03,
+        "rate_p75": 2014.28,
+        "rpm_p25": 2.2789328426862925,
+        "rpm_p75": 2.4777510040160644
+      },
+      {
+        "equipment": "Reefer",
+        "haul": "1,000\u20131,499",
+        "n": 1859,
+        "miles": 1207.9,
+        "rate": 2698.09,
+        "rpm": 2.252340346649365,
+        "rate_p25": 2480.37,
+        "rate_p75": 2985.98,
+        "rpm_p25": 2.1683374640580526,
+        "rpm_p75": 2.3303907107998745
+      },
+      {
+        "equipment": "Reefer",
+        "haul": "1,500\u20131,999",
+        "n": 1204,
+        "miles": 1754.75,
+        "rate": 3812.83,
+        "rpm": 2.1674837553649127,
+        "rate_p25": 3567.2925,
+        "rate_p75": 4067.1775000000002,
+        "rpm_p25": 2.094759956016131,
+        "rpm_p75": 2.2429635755776283
+      },
+      {
+        "equipment": "Reefer",
+        "haul": "2,000+",
+        "n": 1483,
+        "miles": 2327.3,
+        "rate": 4861.17,
+        "rpm": 2.072977144848877,
+        "rate_p25": 4509.42,
+        "rate_p75": 5414.3099999999995,
+        "rpm_p25": 1.99806395069317,
+        "rpm_p75": 2.1476939635982086
+      }
+    ],
+    "weight": [
+      {
+        "weight_band": "[0.0, 20000.0)",
+        "n": 3001,
+        "miles": 930.5,
+        "rate": 1899.93,
+        "rpm": 2.0587572590011614,
+        "rate_p25": 1200.76,
+        "rate_p75": 3124.22,
+        "rpm_p25": 1.9077735644637055,
+        "rpm_p75": 2.2462172056131786
+      },
+      {
+        "weight_band": "[20000.0, 30000.0)",
+        "n": 13379,
+        "miles": 956.4,
+        "rate": 1989.31,
+        "rpm": 2.098454913880446,
+        "rate_p25": 1215.65,
+        "rate_p75": 3290.02,
+        "rpm_p25": 1.943545182391899,
+        "rpm_p75": 2.286278686926499
+      },
+      {
+        "weight_band": "[30000.0, 40000.0)",
+        "n": 16042,
+        "miles": 957.1,
+        "rate": 2060.075,
+        "rpm": 2.169941879660712,
+        "rate_p25": 1279.865,
+        "rate_p75": 3390.4475,
+        "rpm_p25": 2.014267948783023,
+        "rpm_p75": 2.3724322789065075
+      },
+      {
+        "weight_band": "[40000.0, inf)",
+        "n": 5587,
+        "miles": 961.3,
+        "rate": 2094.03,
+        "rpm": 2.205281207133059,
+        "rate_p25": 1332.77,
+        "rate_p75": 3423.88,
+        "rpm_p25": 2.050797412628963,
+        "rpm_p75": 2.392707850754036
+      }
+    ],
+    "weight_by_haul": [
+      {
+        "haul": "<250",
+        "weight_band": "[0.0, 20000.0)",
+        "n": 177,
+        "miles": 186.2,
+        "rate": 492.5,
+        "rpm": 2.655444887118194,
+        "rate_p25": 360.37,
+        "rate_p75": 553.12,
+        "rpm_p25": 2.464947987336047,
+        "rpm_p75": 2.8101364522417156
+      },
+      {
+        "haul": "<250",
+        "weight_band": "[20000.0, 30000.0)",
+        "n": 750,
+        "miles": 187.95,
+        "rate": 500.58,
+        "rpm": 2.677457186916646,
+        "rate_p25": 367.52250000000004,
+        "rate_p75": 569.4275,
+        "rpm_p25": 2.525982096270176,
+        "rpm_p75": 2.852511191392445
+      },
+      {
+        "haul": "<250",
+        "weight_band": "[30000.0, 40000.0)",
+        "n": 940,
+        "miles": 184.65,
+        "rate": 510.82,
+        "rpm": 2.7742580122385947,
+        "rate_p25": 388.4975,
+        "rate_p75": 588.43,
+        "rpm_p25": 2.623786182353668,
+        "rpm_p75": 2.9389174104240174
+      },
+      {
+        "haul": "<250",
+        "weight_band": "[40000.0, inf)",
+        "n": 270,
+        "miles": 187.0,
+        "rate": 521.545,
+        "rpm": 2.847596913965609,
+        "rate_p25": 394.1025,
+        "rate_p75": 593.4625000000001,
+        "rpm_p25": 2.6753207093460913,
+        "rpm_p75": 3.0065134100781714
+      },
+      {
+        "haul": "250\u2013499",
+        "weight_band": "[0.0, 20000.0)",
+        "n": 463,
+        "miles": 382.0,
+        "rate": 879.81,
+        "rpm": 2.3056548491063578,
+        "rate_p25": 754.65,
+        "rate_p75": 986.0550000000001,
+        "rpm_p25": 2.19873653919095,
+        "rpm_p75": 2.4549914959319494
+      },
+      {
+        "haul": "250\u2013499",
+        "weight_band": "[20000.0, 30000.0)",
+        "n": 2125,
+        "miles": 382.9,
+        "rate": 910.93,
+        "rpm": 2.37436286407767,
+        "rate_p25": 786.37,
+        "rate_p75": 1023.88,
+        "rpm_p25": 2.2460962324103493,
+        "rpm_p75": 2.5196578799775655
+      },
+      {
+        "haul": "250\u2013499",
+        "weight_band": "[30000.0, 40000.0)",
+        "n": 2505,
+        "miles": 381.8,
+        "rate": 924.58,
+        "rpm": 2.4579429376541038,
+        "rate_p25": 801.68,
+        "rate_p75": 1061.65,
+        "rpm_p25": 2.31945649031512,
+        "rpm_p75": 2.6048803827751192
+      },
+      {
+        "haul": "250\u2013499",
+        "weight_band": "[40000.0, inf)",
+        "n": 871,
+        "miles": 390.3,
+        "rate": 967.84,
+        "rpm": 2.482300884955752,
+        "rate_p25": 829.915,
+        "rate_p75": 1082.52,
+        "rpm_p25": 2.354930406008893,
+        "rpm_p75": 2.6395436756758284
+      },
+      {
+        "haul": "500\u2013999",
+        "weight_band": "[0.0, 20000.0)",
+        "n": 987,
+        "miles": 745.5,
+        "rate": 1563.49,
+        "rpm": 2.093679409209383,
+        "rate_p25": 1329.9850000000001,
+        "rate_p75": 1789.8400000000001,
+        "rpm_p25": 1.997199399770228,
+        "rpm_p75": 2.228602849443739
+      },
+      {
+        "haul": "500\u2013999",
+        "weight_band": "[20000.0, 30000.0)",
+        "n": 4142,
+        "miles": 739.8,
+        "rate": 1579.9850000000001,
+        "rpm": 2.1438913558237456,
+        "rate_p25": 1354.6,
+        "rate_p75": 1824.2549999999999,
+        "rpm_p25": 2.0356812953402414,
+        "rpm_p75": 2.2720951082284757
+      },
+      {
+        "haul": "500\u2013999",
+        "weight_band": "[30000.0, 40000.0)",
+        "n": 5004,
+        "miles": 747.6,
+        "rate": 1660.005,
+        "rpm": 2.2215875483038383,
+        "rate_p25": 1416.76,
+        "rate_p75": 1891.8899999999999,
+        "rpm_p25": 2.1094906261480615,
+        "rpm_p75": 2.3644956495175142
+      },
+      {
+        "haul": "500\u2013999",
+        "weight_band": "[40000.0, inf)",
+        "n": 1802,
+        "miles": 756.65,
+        "rate": 1701.365,
+        "rpm": 2.2604479919421934,
+        "rate_p25": 1449.3125,
+        "rate_p75": 1936.56,
+        "rpm_p25": 2.1468338473028172,
+        "rpm_p75": 2.386956637876087
+      },
+      {
+        "haul": "1,000\u20131,499",
+        "weight_band": "[0.0, 20000.0)",
+        "n": 549,
+        "miles": 1197.2,
+        "rate": 2382.75,
+        "rpm": 1.9889988358556463,
+        "rate_p25": 2164.46,
+        "rate_p75": 2645.67,
+        "rpm_p25": 1.9020330020968184,
+        "rpm_p75": 2.092436837815811
+      },
+      {
+        "haul": "1,000\u20131,499",
+        "weight_band": "[20000.0, 30000.0)",
+        "n": 2503,
+        "miles": 1205.1,
+        "rate": 2464.96,
+        "rpm": 2.027273474081985,
+        "rate_p25": 2242.05,
+        "rate_p75": 2721.4750000000004,
+        "rpm_p25": 1.939865018096227,
+        "rpm_p75": 2.1543019492692093
+      },
+      {
+        "haul": "1,000\u20131,499",
+        "weight_band": "[30000.0, 40000.0)",
+        "n": 3016,
+        "miles": 1198.5,
+        "rate": 2542.935,
+        "rpm": 2.09988463890049,
+        "rate_p25": 2315.8825,
+        "rate_p75": 2800.095,
+        "rpm_p25": 2.003431220817757,
+        "rpm_p75": 2.225474103739494
+      },
+      {
+        "haul": "1,000\u20131,499",
+        "weight_band": "[40000.0, inf)",
+        "n": 1080,
+        "miles": 1212.1,
+        "rate": 2598.0299999999997,
+        "rpm": 2.1321163480388803,
+        "rate_p25": 2352.86,
+        "rate_p75": 2882.48,
+        "rpm_p25": 2.040496738501414,
+        "rpm_p75": 2.260990721652728
+      },
+      {
+        "haul": "1,500\u20131,999",
+        "weight_band": "[0.0, 20000.0)",
+        "n": 360,
+        "miles": 1743.75,
+        "rate": 3350.8599999999997,
+        "rpm": 1.9074007375604916,
+        "rate_p25": 3119.5225,
+        "rate_p75": 3594.1325,
+        "rpm_p25": 1.834181397364702,
+        "rpm_p75": 2.0247138098311255
+      },
+      {
+        "haul": "1,500\u20131,999",
+        "weight_band": "[20000.0, 30000.0)",
+        "n": 1770,
+        "miles": 1753.5,
+        "rate": 3444.4449999999997,
+        "rpm": 1.9519627952295482,
+        "rate_p25": 3202.685,
+        "rate_p75": 3684.0175,
+        "rpm_p25": 1.862172214973138,
+        "rpm_p75": 2.0617213344647864
+      },
+      {
+        "haul": "1,500\u20131,999",
+        "weight_band": "[30000.0, 40000.0)",
+        "n": 2082,
+        "miles": 1748.3000000000002,
+        "rate": 3569.875,
+        "rpm": 2.029718558654567,
+        "rate_p25": 3318.7675,
+        "rate_p75": 3828.9399999999996,
+        "rpm_p25": 1.9382755530301177,
+        "rpm_p75": 2.1448510598690644
+      },
+      {
+        "haul": "1,500\u20131,999",
+        "weight_band": "[40000.0, inf)",
+        "n": 673,
+        "miles": 1766.9,
+        "rate": 3660.55,
+        "rpm": 2.053460946846693,
+        "rate_p25": 3377.52,
+        "rate_p75": 3905.39,
+        "rpm_p25": 1.958400369247,
+        "rpm_p75": 2.1749501589525297
+      },
+      {
+        "haul": "2,000+",
+        "weight_band": "[0.0, 20000.0)",
+        "n": 465,
+        "miles": 2355.0,
+        "rate": 4400.71,
+        "rpm": 1.8219930429670277,
+        "rate_p25": 3938.16,
+        "rate_p75": 4901.68,
+        "rpm_p25": 1.750111232455608,
+        "rpm_p75": 1.9459509383774198
+      },
+      {
+        "haul": "2,000+",
+        "weight_band": "[20000.0, 30000.0)",
+        "n": 2089,
+        "miles": 2308.7,
+        "rate": 4423.32,
+        "rpm": 1.8666751086910642,
+        "rate_p25": 4040.31,
+        "rate_p75": 4952.83,
+        "rpm_p25": 1.7796533567354103,
+        "rpm_p75": 1.9741601036785963
+      },
+      {
+        "haul": "2,000+",
+        "weight_band": "[30000.0, 40000.0)",
+        "n": 2495,
+        "miles": 2319.9,
+        "rate": 4573.12,
+        "rpm": 1.931872824016291,
+        "rate_p25": 4185.18,
+        "rate_p75": 5090.16,
+        "rpm_p25": 1.8457319395530931,
+        "rpm_p75": 2.039272982236855
+      },
+      {
+        "haul": "2,000+",
+        "weight_band": "[40000.0, inf)",
+        "n": 891,
+        "miles": 2312.3,
+        "rate": 4638.35,
+        "rpm": 1.9750666924415234,
+        "rate_p25": 4257.395,
+        "rate_p75": 5202.275,
+        "rpm_p25": 1.8764823474604932,
+        "rpm_p75": 2.0870421481918506
+      }
+    ],
+    "origin": [
+      {
+        "pickup": "Albany",
+        "n": 645,
+        "miles": 1258.7,
+        "rate": 2518.94,
+        "rpm": 2.000300909269314,
+        "rate_p25": 1829.62,
+        "rate_p75": 3930.84,
+        "rpm_p25": 1.8859822942173667,
+        "rpm_p75": 2.152674012362268
+      },
+      {
+        "pickup": "Albuquerque",
+        "n": 463,
+        "miles": 1444.3,
+        "rate": 2896.25,
+        "rpm": 2.0626725620240727,
+        "rate_p25": 1907.8,
+        "rate_p75": 3540.0,
+        "rpm_p25": 1.9206295249000562,
+        "rpm_p75": 2.2151130415328613
+      },
+      {
+        "pickup": "Amarillo",
+        "n": 681,
+        "miles": 1179.4,
+        "rate": 2499.42,
+        "rpm": 2.1337351614981133,
+        "rate_p25": 1907.08,
+        "rate_p75": 3070.93,
+        "rpm_p25": 2.0038617200674538,
+        "rpm_p75": 2.297407270714154
+      },
+      {
+        "pickup": "Atlanta",
+        "n": 796,
+        "miles": 618.25,
+        "rate": 1414.6399999999999,
+        "rpm": 2.279397260349993,
+        "rate_p25": 811.1975,
+        "rate_p75": 2151.4125,
+        "rpm_p25": 2.074322424820577,
+        "rpm_p75": 2.527802558701842
+      },
+      {
+        "pickup": "Austin",
+        "n": 327,
+        "miles": 1097.0,
+        "rate": 2339.68,
+        "rpm": 2.1346879606879607,
+        "rate_p25": 1891.855,
+        "rate_p75": 2962.705,
+        "rpm_p25": 2.0117167111587406,
+        "rpm_p75": 2.338015721686191
+      },
+      {
+        "pickup": "Bakersfield",
+        "n": 948,
+        "miles": 1954.45,
+        "rate": 3800.4449999999997,
+        "rpm": 2.00290509131385,
+        "rate_p25": 2771.0725,
+        "rate_p75": 4486.360000000001,
+        "rpm_p25": 1.8841632833493245,
+        "rpm_p75": 2.1709616192759613
+      },
+      {
+        "pickup": "Baltimore",
+        "n": 380,
+        "miles": 1077.0,
+        "rate": 2242.01,
+        "rpm": 2.073799534111588,
+        "rate_p25": 1674.44,
+        "rate_p75": 3972.1949999999997,
+        "rpm_p25": 1.9454357184562252,
+        "rpm_p75": 2.2459513943910094
+      },
+      {
+        "pickup": "Baton Rouge",
+        "n": 906,
+        "miles": 825.6500000000001,
+        "rate": 1869.1799999999998,
+        "rpm": 2.2264353122392437,
+        "rate_p25": 1245.425,
+        "rate_p75": 2806.9100000000003,
+        "rpm_p25": 2.063916716223765,
+        "rpm_p75": 2.426879543974491
+      },
+      {
+        "pickup": "Birmingham",
+        "n": 299,
+        "miles": 709.3,
+        "rate": 1568.48,
+        "rpm": 2.230167372454124,
+        "rate_p25": 999.485,
+        "rate_p75": 2263.715,
+        "rpm_p25": 2.0623299404833206,
+        "rpm_p75": 2.4798105381761504
+      },
+      {
+        "pickup": "Boston",
+        "n": 474,
+        "miles": 1219.25,
+        "rate": 2488.6850000000004,
+        "rpm": 2.0515907537717304,
+        "rate_p25": 1886.61,
+        "rate_p75": 3819.8725,
+        "rpm_p25": 1.9190360108427265,
+        "rpm_p75": 2.191678917103365
+      },
+      {
+        "pickup": "Buffalo",
+        "n": 594,
+        "miles": 771.8,
+        "rate": 1621.435,
+        "rpm": 2.09012911918558,
+        "rate_p25": 1188.5175,
+        "rate_p75": 2969.075,
+        "rpm_p25": 1.952999962778868,
+        "rpm_p75": 2.2404859189601165
+      },
+      {
+        "pickup": "Charleston",
+        "n": 691,
+        "miles": 796.1,
+        "rate": 1733.62,
+        "rpm": 2.1600599194831944,
+        "rate_p25": 1310.185,
+        "rate_p75": 2834.135,
+        "rpm_p25": 2.0129112059336114,
+        "rpm_p75": 2.312600886355443
+      },
+      {
+        "pickup": "Chattanooga",
+        "n": 619,
+        "miles": 647.0,
+        "rate": 1442.01,
+        "rpm": 2.2937874790117534,
+        "rate_p25": 874.8050000000001,
+        "rate_p75": 2112.285,
+        "rpm_p25": 2.102762803139159,
+        "rpm_p75": 2.514372950875212
+      },
+      {
+        "pickup": "Cincinnati",
+        "n": 870,
+        "miles": 645.1500000000001,
+        "rate": 1416.15,
+        "rpm": 2.239559054555528,
+        "rate_p25": 920.2925,
+        "rate_p75": 2277.9624999999996,
+        "rpm_p25": 2.0642741662779462,
+        "rpm_p75": 2.451783161134265
+      },
+      {
+        "pickup": "Columbia",
+        "n": 838,
+        "miles": 739.8499999999999,
+        "rate": 1562.795,
+        "rpm": 2.2112533074419396,
+        "rate_p25": 1048.835,
+        "rate_p75": 2318.9025,
+        "rpm_p25": 2.0573389908258934,
+        "rpm_p75": 2.398661780009195
+      },
+      {
+        "pickup": "Corpus Christi",
+        "n": 472,
+        "miles": 1033.9,
+        "rate": 2270.23,
+        "rpm": 2.161615432615416,
+        "rate_p25": 1641.1325000000002,
+        "rate_p75": 2989.6150000000002,
+        "rpm_p25": 2.016669081489879,
+        "rpm_p75": 2.359309751896232
+      },
+      {
+        "pickup": "Dallas",
+        "n": 227,
+        "miles": 836.0,
+        "rate": 1884.95,
+        "rpm": 2.2316253046753824,
+        "rate_p25": 1359.5300000000002,
+        "rate_p75": 2832.105,
+        "rpm_p25": 2.0469280314618237,
+        "rpm_p75": 2.473718279126328
+      },
+      {
+        "pickup": "Dayton",
+        "n": 436,
+        "miles": 704.35,
+        "rate": 1545.075,
+        "rpm": 2.190714196789464,
+        "rate_p25": 952.8675000000001,
+        "rate_p75": 2158.895,
+        "rpm_p25": 2.0260579266842904,
+        "rpm_p75": 2.3792783273562943
+      },
+      {
+        "pickup": "Detroit",
+        "n": 263,
+        "miles": 822.8,
+        "rate": 1794.63,
+        "rpm": 2.1199597675458204,
+        "rate_p25": 1314.71,
+        "rate_p75": 2681.865,
+        "rpm_p25": 1.9716213447556754,
+        "rpm_p75": 2.265369628253705
+      },
+      {
+        "pickup": "El Paso",
+        "n": 616,
+        "miles": 1542.25,
+        "rate": 3106.8199999999997,
+        "rpm": 2.067052831476977,
+        "rate_p25": 2172.8475,
+        "rate_p75": 3853.045,
+        "rpm_p25": 1.9203995895995665,
+        "rpm_p75": 2.2193572719891943
+      },
+      {
+        "pickup": "Fort Wayne",
+        "n": 935,
+        "miles": 807.7,
+        "rate": 1712.92,
+        "rpm": 2.1501252295875775,
+        "rate_p25": 1144.97,
+        "rate_p75": 2622.445,
+        "rpm_p25": 2.01523758502533,
+        "rpm_p75": 2.3272113726149293
+      },
+      {
+        "pickup": "Fresno",
+        "n": 666,
+        "miles": 2153.6000000000004,
+        "rate": 4105.705,
+        "rpm": 1.9958089668557188,
+        "rate_p25": 3342.04,
+        "rate_p75": 4802.27,
+        "rpm_p25": 1.870078235482305,
+        "rpm_p75": 2.1595406785762434
+      },
+      {
+        "pickup": "Grand Rapids",
+        "n": 661,
+        "miles": 869.3,
+        "rate": 1806.26,
+        "rpm": 2.1329605693123233,
+        "rate_p25": 1288.89,
+        "rate_p75": 2570.66,
+        "rpm_p25": 1.9767769698768365,
+        "rpm_p75": 2.291097337653191
+      },
+      {
+        "pickup": "Green Bay",
+        "n": 530,
+        "miles": 985.9000000000001,
+        "rate": 2041.6100000000001,
+        "rpm": 2.108718133414753,
+        "rate_p25": 1516.9775,
+        "rate_p75": 2749.5875,
+        "rpm_p25": 1.9719889401659005,
+        "rpm_p75": 2.2690083859299026
+      },
+      {
+        "pickup": "Greensboro",
+        "n": 671,
+        "miles": 673.2,
+        "rate": 1480.21,
+        "rpm": 2.2187359550561796,
+        "rate_p25": 991.125,
+        "rate_p75": 2397.765,
+        "rpm_p25": 2.0543938029689377,
+        "rpm_p75": 2.4072427298448273
+      },
+      {
+        "pickup": "Harrisburg",
+        "n": 468,
+        "miles": 702.45,
+        "rate": 1504.975,
+        "rpm": 2.1546236382949977,
+        "rate_p25": 1106.1675,
+        "rate_p75": 2999.9375,
+        "rpm_p25": 1.9818656189597605,
+        "rpm_p75": 2.3303250707879997
+      },
+      {
+        "pickup": "Hartford",
+        "n": 909,
+        "miles": 1062.6,
+        "rate": 2217.12,
+        "rpm": 2.0521637594128306,
+        "rate_p25": 1674.58,
+        "rate_p75": 3587.67,
+        "rpm_p25": 1.9386194029850745,
+        "rpm_p75": 2.228252442239107
+      },
+      {
+        "pickup": "Houston",
+        "n": 579,
+        "miles": 865.8,
+        "rate": 1919.72,
+        "rpm": 2.2151370817843867,
+        "rate_p25": 1450.67,
+        "rate_p75": 2781.615,
+        "rpm_p25": 2.0657314707864574,
+        "rpm_p75": 2.443328783425984
+      },
+      {
+        "pickup": "Indianapolis",
+        "n": 428,
+        "miles": 652.3,
+        "rate": 1449.5949999999998,
+        "rpm": 2.2358533448378335,
+        "rate_p25": 952.78,
+        "rate_p75": 2198.2425000000003,
+        "rpm_p25": 2.0827407770596165,
+        "rpm_p75": 2.4512117937967153
+      },
+      {
+        "pickup": "Jacksonville",
+        "n": 535,
+        "miles": 849.7,
+        "rate": 1835.16,
+        "rpm": 2.1926998112020137,
+        "rate_p25": 1168.17,
+        "rate_p75": 2411.805,
+        "rpm_p25": 2.0450014205489757,
+        "rpm_p75": 2.413406345172546
+      },
+      {
+        "pickup": "Kansas City",
+        "n": 859,
+        "miles": 794.8,
+        "rate": 1732.96,
+        "rpm": 2.1812522714293134,
+        "rate_p25": 1130.8600000000001,
+        "rate_p75": 2371.6850000000004,
+        "rpm_p25": 2.0450135374010308,
+        "rpm_p75": 2.3468917246728127
+      },
+      {
+        "pickup": "Las Vegas",
+        "n": 223,
+        "miles": 1841.4,
+        "rate": 3633.06,
+        "rpm": 2.017264021887825,
+        "rate_p25": 2579.6549999999997,
+        "rate_p75": 4193.595,
+        "rpm_p25": 1.8632737118349505,
+        "rpm_p75": 2.1966456573482915
+      },
+      {
+        "pickup": "Lexington",
+        "n": 968,
+        "miles": 618.0,
+        "rate": 1373.01,
+        "rpm": 2.240390379326117,
+        "rate_p25": 902.0675,
+        "rate_p75": 2252.155,
+        "rpm_p25": 2.0591331342099912,
+        "rpm_p75": 2.459389774946724
+      },
+      {
+        "pickup": "Little Rock",
+        "n": 367,
+        "miles": 723.8,
+        "rate": 1615.64,
+        "rpm": 2.2253164556962024,
+        "rate_p25": 1103.315,
+        "rate_p75": 2588.8199999999997,
+        "rpm_p25": 2.080658619588504,
+        "rpm_p75": 2.4221685676687263
+      },
+      {
+        "pickup": "Los Angeles",
+        "n": 743,
+        "miles": 2065.7,
+        "rate": 3946.93,
+        "rpm": 1.9948614093304706,
+        "rate_p25": 2723.23,
+        "rate_p75": 4646.16,
+        "rpm_p25": 1.8622043959823391,
+        "rpm_p75": 2.158453325690564
+      },
+      {
+        "pickup": "Louisville",
+        "n": 268,
+        "miles": 685.1,
+        "rate": 1561.635,
+        "rpm": 2.26810492223908,
+        "rate_p25": 994.2525,
+        "rate_p75": 2324.965,
+        "rpm_p25": 2.079865199365942,
+        "rpm_p75": 2.4606855467064803
+      },
+      {
+        "pickup": "Lubbock",
+        "n": 636,
+        "miles": 1111.4,
+        "rate": 2417.205,
+        "rpm": 2.1644854088901826,
+        "rate_p25": 1911.645,
+        "rate_p75": 3023.875,
+        "rpm_p25": 2.0201372132215756,
+        "rpm_p75": 2.3507945304884315
+      },
+      {
+        "pickup": "Madison",
+        "n": 400,
+        "miles": 877.5,
+        "rate": 1878.92,
+        "rpm": 2.1485667955292866,
+        "rate_p25": 1358.5025,
+        "rate_p75": 2339.02,
+        "rpm_p25": 1.9776911385742695,
+        "rpm_p75": 2.3279688898424435
+      },
+      {
+        "pickup": "Memphis",
+        "n": 698,
+        "miles": 694.65,
+        "rate": 1568.635,
+        "rpm": 2.2616051633184684,
+        "rate_p25": 978.1424999999999,
+        "rate_p75": 2380.46,
+        "rpm_p25": 2.068723121032152,
+        "rpm_p75": 2.4905022618470616
+      },
+      {
+        "pickup": "Milwaukee",
+        "n": 752,
+        "miles": 734.85,
+        "rate": 1597.51,
+        "rpm": 2.203448631906001,
+        "rate_p25": 937.77,
+        "rate_p75": 2309.915,
+        "rpm_p25": 2.0403015803070628,
+        "rpm_p75": 2.413989682432431
+      },
+      {
+        "pickup": "Mobile",
+        "n": 873,
+        "miles": 726.0,
+        "rate": 1645.91,
+        "rpm": 2.2537781519680067,
+        "rate_p25": 1066.73,
+        "rate_p75": 2434.53,
+        "rpm_p25": 2.0679235596120935,
+        "rpm_p75": 2.461215036522359
+      },
+      {
+        "pickup": "Montgomery",
+        "n": 702,
+        "miles": 844.45,
+        "rate": 1782.5349999999999,
+        "rpm": 2.1939785008466632,
+        "rate_p25": 1176.335,
+        "rate_p75": 2434.1925,
+        "rpm_p25": 2.0408229694739077,
+        "rpm_p75": 2.392723712590638
+      },
+      {
+        "pickup": "Nashville",
+        "n": 899,
+        "miles": 674.4,
+        "rate": 1448.0,
+        "rpm": 2.2710319104848735,
+        "rate_p25": 914.3399999999999,
+        "rate_p75": 2279.67,
+        "rpm_p25": 2.080836289154219,
+        "rpm_p75": 2.493640043138383
+      },
+      {
+        "pickup": "New Orleans",
+        "n": 325,
+        "miles": 833.3,
+        "rate": 1749.54,
+        "rpm": 2.2559866417837147,
+        "rate_p25": 1165.89,
+        "rate_p75": 2746.64,
+        "rpm_p25": 2.089383029789637,
+        "rpm_p75": 2.4526287838555496
+      },
+      {
+        "pickup": "New York",
+        "n": 649,
+        "miles": 1019.2,
+        "rate": 2129.96,
+        "rpm": 2.0732244587922524,
+        "rate_p25": 1578.93,
+        "rate_p75": 3537.12,
+        "rpm_p25": 1.9328665207877462,
+        "rpm_p75": 2.2459698387935516
+      },
+      {
+        "pickup": "Oklahoma City",
+        "n": 980,
+        "miles": 1007.3499999999999,
+        "rate": 2169.96,
+        "rpm": 2.1817593930655255,
+        "rate_p25": 1699.4724999999999,
+        "rate_p75": 2823.6575,
+        "rpm_p25": 2.042683835955674,
+        "rpm_p75": 2.3662130636020677
+      },
+      {
+        "pickup": "Philadelphia",
+        "n": 737,
+        "miles": 991.6,
+        "rate": 2081.64,
+        "rpm": 2.084071691840717,
+        "rate_p25": 1520.65,
+        "rate_p75": 3316.18,
+        "rpm_p25": 1.957398094229751,
+        "rpm_p75": 2.264396795475966
+      },
+      {
+        "pickup": "Phoenix",
+        "n": 910,
+        "miles": 2010.5,
+        "rate": 3891.085,
+        "rpm": 2.002835410853712,
+        "rate_p25": 2927.4775,
+        "rate_p75": 4527.475,
+        "rpm_p25": 1.8709933217512702,
+        "rpm_p75": 2.1443456771084066
+      },
+      {
+        "pickup": "Providence",
+        "n": 351,
+        "miles": 1229.8,
+        "rate": 2575.39,
+        "rpm": 2.063018082893263,
+        "rate_p25": 1961.9850000000001,
+        "rate_p75": 4239.1849999999995,
+        "rpm_p25": 1.9530391718103026,
+        "rpm_p75": 2.221446568324658
+      },
+      {
+        "pickup": "Raleigh",
+        "n": 477,
+        "miles": 720.2,
+        "rate": 1604.45,
+        "rpm": 2.157316118935837,
+        "rate_p25": 1206.28,
+        "rate_p75": 2977.98,
+        "rpm_p25": 2.0116164797782536,
+        "rpm_p75": 2.315444415651723
+      },
+      {
+        "pickup": "Reno",
+        "n": 525,
+        "miles": 2014.8,
+        "rate": 3835.83,
+        "rpm": 1.9372262479871174,
+        "rate_p25": 3289.56,
+        "rate_p75": 4475.99,
+        "rpm_p25": 1.8152424942263279,
+        "rpm_p75": 2.0604019576379975
+      },
+      {
+        "pickup": "Richmond",
+        "n": 941,
+        "miles": 830.2,
+        "rate": 1763.45,
+        "rpm": 2.1204919833077094,
+        "rate_p25": 1213.28,
+        "rate_p75": 3130.36,
+        "rpm_p25": 1.9719864676031476,
+        "rpm_p75": 2.2897525270128964
+      },
+      {
+        "pickup": "Salt Lake City",
+        "n": 322,
+        "miles": 1702.3,
+        "rate": 3295.875,
+        "rpm": 2.037592823954177,
+        "rate_p25": 2233.1549999999997,
+        "rate_p75": 4034.3625,
+        "rpm_p25": 1.8854041858074058,
+        "rpm_p75": 2.2057484257364215
+      },
+      {
+        "pickup": "San Antonio",
+        "n": 777,
+        "miles": 1096.5,
+        "rate": 2347.09,
+        "rpm": 2.174884012539185,
+        "rate_p25": 1865.67,
+        "rate_p75": 2994.72,
+        "rpm_p25": 2.035155907963224,
+        "rpm_p75": 2.3230659536541887
+      },
+      {
+        "pickup": "San Francisco",
+        "n": 369,
+        "miles": 2214.2,
+        "rate": 4260.19,
+        "rpm": 1.9663777572186787,
+        "rate_p25": 3647.9,
+        "rate_p75": 4853.23,
+        "rpm_p25": 1.8532854110382089,
+        "rpm_p75": 2.099589394137946
+      },
+      {
+        "pickup": "Savannah",
+        "n": 388,
+        "miles": 744.35,
+        "rate": 1604.875,
+        "rpm": 2.1795391007284484,
+        "rate_p25": 1019.5525,
+        "rate_p75": 2175.6575,
+        "rpm_p25": 2.0494517521302362,
+        "rpm_p75": 2.376830569770884
+      },
+      {
+        "pickup": "Shreveport",
+        "n": 848,
+        "miles": 764.75,
+        "rate": 1720.81,
+        "rpm": 2.239243215199762,
+        "rate_p25": 1155.7975000000001,
+        "rate_p75": 2705.565,
+        "rpm_p25": 2.0656423106165565,
+        "rpm_p75": 2.466994004201732
+      },
+      {
+        "pickup": "St. Louis",
+        "n": 246,
+        "miles": 744.95,
+        "rate": 1669.375,
+        "rpm": 2.236194087460314,
+        "rate_p25": 1027.1975,
+        "rate_p75": 2406.615,
+        "rpm_p25": 2.070516979370548,
+        "rpm_p75": 2.469993798992779
+      },
+      {
+        "pickup": "Syracuse",
+        "n": 736,
+        "miles": 943.2,
+        "rate": 1963.4699999999998,
+        "rpm": 2.058953715064286,
+        "rate_p25": 1378.9475,
+        "rate_p75": 3299.145,
+        "rpm_p25": 1.933867513022096,
+        "rpm_p75": 2.200754309919994
+      },
+      {
+        "pickup": "Tampa",
+        "n": 446,
+        "miles": 917.5,
+        "rate": 1977.9450000000002,
+        "rpm": 2.170315684681964,
+        "rate_p25": 1358.15,
+        "rate_p75": 2715.5425,
+        "rpm_p25": 2.0084157387569874,
+        "rpm_p75": 2.3312600141481847
+      },
+      {
+        "pickup": "Toledo",
+        "n": 601,
+        "miles": 810.7,
+        "rate": 1734.19,
+        "rpm": 2.129401346085724,
+        "rate_p25": 1181.25,
+        "rate_p75": 2640.59,
+        "rpm_p25": 1.9850845326254014,
+        "rpm_p75": 2.3101350225037507
+      },
+      {
+        "pickup": "Tucson",
+        "n": 757,
+        "miles": 1773.2,
+        "rate": 3513.08,
+        "rpm": 2.039344005021971,
+        "rate_p25": 2309.74,
+        "rate_p75": 4203.74,
+        "rpm_p25": 1.9092025922795155,
+        "rpm_p75": 2.215343453095992
+      },
+      {
+        "pickup": "Tulsa",
+        "n": 500,
+        "miles": 861.4000000000001,
+        "rate": 1910.2800000000002,
+        "rpm": 2.228868453577803,
+        "rate_p25": 1283.125,
+        "rate_p75": 2742.9225,
+        "rpm_p25": 2.0548729313810625,
+        "rpm_p75": 2.470351532292292
+      },
+      {
+        "pickup": "Washington",
+        "n": 277,
+        "miles": 764.5,
+        "rate": 1657.43,
+        "rpm": 2.129202596647612,
+        "rate_p25": 1173.76,
+        "rate_p75": 3151.23,
+        "rpm_p25": 1.9653890782507792,
+        "rpm_p75": 2.342249145697422
+      }
+    ],
+    "destination": [
+      {
+        "delivery": "Albany",
+        "n": 651,
+        "miles": 1251.5,
+        "rate": 2578.41,
+        "rpm": 1.9923956124988478,
+        "rate_p25": 1855.455,
+        "rate_p75": 3969.9049999999997,
+        "rpm_p25": 1.8770555549672225,
+        "rpm_p75": 2.146820211536533
+      },
+      {
+        "delivery": "Albuquerque",
+        "n": 452,
+        "miles": 1461.85,
+        "rate": 2919.795,
+        "rpm": 2.0699680928097135,
+        "rate_p25": 2038.4075,
+        "rate_p75": 3721.915,
+        "rpm_p25": 1.9434665988330175,
+        "rpm_p75": 2.2078628935346347
+      },
+      {
+        "delivery": "Amarillo",
+        "n": 677,
+        "miles": 1188.3,
+        "rate": 2557.58,
+        "rpm": 2.1281215937992006,
+        "rate_p25": 1915.8,
+        "rate_p75": 3249.04,
+        "rpm_p25": 1.9995315995525726,
+        "rpm_p75": 2.295383383739548
+      },
+      {
+        "delivery": "Atlanta",
+        "n": 881,
+        "miles": 674.7,
+        "rate": 1481.05,
+        "rpm": 2.2585535686026272,
+        "rate_p25": 931.34,
+        "rate_p75": 2202.15,
+        "rpm_p25": 2.064721598803035,
+        "rpm_p75": 2.4899948691636737
+      },
+      {
+        "delivery": "Austin",
+        "n": 355,
+        "miles": 1115.9,
+        "rate": 2362.59,
+        "rpm": 2.161689364461738,
+        "rate_p25": 1939.4850000000001,
+        "rate_p75": 2988.875,
+        "rpm_p25": 2.0167657711938776,
+        "rpm_p75": 2.358564619886324
+      },
+      {
+        "delivery": "Bakersfield",
+        "n": 930,
+        "miles": 1926.9,
+        "rate": 3720.25,
+        "rpm": 2.0070573782337884,
+        "rate_p25": 2758.545,
+        "rate_p75": 4365.7725,
+        "rpm_p25": 1.8796328263351303,
+        "rpm_p75": 2.169181140296285
+      },
+      {
+        "delivery": "Baltimore",
+        "n": 369,
+        "miles": 1038.7,
+        "rate": 2223.8,
+        "rpm": 2.1120994235418085,
+        "rate_p25": 1671.5,
+        "rate_p75": 3429.46,
+        "rpm_p25": 1.9594280266920878,
+        "rpm_p75": 2.298775659824047
+      },
+      {
+        "delivery": "Baton Rouge",
+        "n": 941,
+        "miles": 841.7,
+        "rate": 1887.3,
+        "rpm": 2.2098591549295774,
+        "rate_p25": 1230.68,
+        "rate_p75": 2912.29,
+        "rpm_p25": 2.0493265240983085,
+        "rpm_p75": 2.4313747477012786
+      },
+      {
+        "delivery": "Birmingham",
+        "n": 260,
+        "miles": 667.5,
+        "rate": 1592.4,
+        "rpm": 2.274040117767436,
+        "rate_p25": 900.415,
+        "rate_p75": 2234.135,
+        "rpm_p25": 2.0621801190561166,
+        "rpm_p75": 2.486098817712329
+      },
+      {
+        "delivery": "Boston",
+        "n": 505,
+        "miles": 1257.8,
+        "rate": 2609.26,
+        "rpm": 2.035932098765432,
+        "rate_p25": 1973.68,
+        "rate_p75": 4050.82,
+        "rpm_p25": 1.9252215323407076,
+        "rpm_p75": 2.186165767020721
+      },
+      {
+        "delivery": "Buffalo",
+        "n": 570,
+        "miles": 803.8,
+        "rate": 1722.155,
+        "rpm": 2.1060770941425426,
+        "rate_p25": 1203.39,
+        "rate_p75": 3231.7275,
+        "rpm_p25": 1.9499955905688724,
+        "rpm_p75": 2.25033697145338
+      },
+      {
+        "delivery": "Charleston",
+        "n": 683,
+        "miles": 718.1,
+        "rate": 1595.79,
+        "rpm": 2.1820053530986203,
+        "rate_p25": 1243.685,
+        "rate_p75": 2454.43,
+        "rpm_p25": 2.02588182961337,
+        "rpm_p75": 2.3467572763943565
+      },
+      {
+        "delivery": "Chattanooga",
+        "n": 566,
+        "miles": 681.75,
+        "rate": 1493.5949999999998,
+        "rpm": 2.226223015502703,
+        "rate_p25": 1009.045,
+        "rate_p75": 2202.765,
+        "rpm_p25": 2.0564312379754024,
+        "rpm_p75": 2.454076344235326
+      },
+      {
+        "delivery": "Cincinnati",
+        "n": 870,
+        "miles": 640.5,
+        "rate": 1414.32,
+        "rpm": 2.2458906790277138,
+        "rate_p25": 893.1525,
+        "rate_p75": 2225.28,
+        "rpm_p25": 2.0822397230537404,
+        "rpm_p75": 2.4618914367256375
+      },
+      {
+        "delivery": "Columbia",
+        "n": 881,
+        "miles": 711.9,
+        "rate": 1497.64,
+        "rpm": 2.2269120458891014,
+        "rate_p25": 974.4,
+        "rate_p75": 2251.01,
+        "rpm_p25": 2.053800238758456,
+        "rpm_p75": 2.439759519038076
+      },
+      {
+        "delivery": "Corpus Christi",
+        "n": 493,
+        "miles": 1062.1,
+        "rate": 2308.5,
+        "rpm": 2.164967088078571,
+        "rate_p25": 1665.26,
+        "rate_p75": 2991.23,
+        "rpm_p25": 2.016624028338089,
+        "rpm_p75": 2.361503928170595
+      },
+      {
+        "delivery": "Dallas",
+        "n": 249,
+        "miles": 800.4,
+        "rate": 1799.66,
+        "rpm": 2.198395756517239,
+        "rate_p25": 1193.53,
+        "rate_p75": 2799.93,
+        "rpm_p25": 2.052364343301504,
+        "rpm_p75": 2.444735621521336
+      },
+      {
+        "delivery": "Dayton",
+        "n": 512,
+        "miles": 686.95,
+        "rate": 1497.37,
+        "rpm": 2.2028186492658186,
+        "rate_p25": 957.4100000000001,
+        "rate_p75": 2312.415,
+        "rpm_p25": 2.0313144906298755,
+        "rpm_p75": 2.389978415169641
+      },
+      {
+        "delivery": "Detroit",
+        "n": 246,
+        "miles": 820.45,
+        "rate": 1752.1599999999999,
+        "rpm": 2.1134764669144865,
+        "rate_p25": 1335.565,
+        "rate_p75": 2872.0175,
+        "rpm_p25": 1.9935843753024995,
+        "rpm_p75": 2.26087945662176
+      },
+      {
+        "delivery": "El Paso",
+        "n": 615,
+        "miles": 1514.2,
+        "rate": 3054.67,
+        "rpm": 2.0797829401740064,
+        "rate_p25": 2062.515,
+        "rate_p75": 3836.3599999999997,
+        "rpm_p25": 1.9325899197295753,
+        "rpm_p75": 2.231581224998119
+      },
+      {
+        "delivery": "Fort Wayne",
+        "n": 942,
+        "miles": 800.0,
+        "rate": 1690.97,
+        "rpm": 2.154345306756785,
+        "rate_p25": 1132.42,
+        "rate_p75": 2529.04,
+        "rpm_p25": 1.9911354417363398,
+        "rpm_p75": 2.3259843856801092
+      },
+      {
+        "delivery": "Fresno",
+        "n": 621,
+        "miles": 2122.3,
+        "rate": 4132.62,
+        "rpm": 2.003434714210802,
+        "rate_p25": 3121.72,
+        "rate_p75": 4784.39,
+        "rpm_p25": 1.8772048964055537,
+        "rpm_p75": 2.147201987452103
+      },
+      {
+        "delivery": "Grand Rapids",
+        "n": 727,
+        "miles": 831.3,
+        "rate": 1740.45,
+        "rpm": 2.130819569959489,
+        "rate_p25": 1214.4099999999999,
+        "rate_p75": 2541.42,
+        "rpm_p25": 1.991965065719361,
+        "rpm_p75": 2.304174891581012
+      },
+      {
+        "delivery": "Green Bay",
+        "n": 534,
+        "miles": 973.1,
+        "rate": 2003.0149999999999,
+        "rpm": 2.0921667569195197,
+        "rate_p25": 1475.585,
+        "rate_p75": 2711.0874999999996,
+        "rpm_p25": 1.9701036450731544,
+        "rpm_p75": 2.2530778844939663
+      },
+      {
+        "delivery": "Greensboro",
+        "n": 643,
+        "miles": 676.6,
+        "rate": 1450.33,
+        "rpm": 2.2219802379512004,
+        "rate_p25": 1022.395,
+        "rate_p75": 2386.1000000000004,
+        "rpm_p25": 2.0516027419636576,
+        "rpm_p75": 2.404160039509965
+      },
+      {
+        "delivery": "Harrisburg",
+        "n": 428,
+        "miles": 795.35,
+        "rate": 1717.625,
+        "rpm": 2.121620594457406,
+        "rate_p25": 1138.0749999999998,
+        "rate_p75": 3103.3275,
+        "rpm_p25": 1.9910445193474247,
+        "rpm_p75": 2.271583484944662
+      },
+      {
+        "delivery": "Hartford",
+        "n": 922,
+        "miles": 1080.45,
+        "rate": 2248.55,
+        "rpm": 2.069163916695728,
+        "rate_p25": 1629.61,
+        "rate_p75": 3645.6124999999997,
+        "rpm_p25": 1.9345986570410494,
+        "rpm_p75": 2.228529493373396
+      },
+      {
+        "delivery": "Houston",
+        "n": 583,
+        "miles": 928.8,
+        "rate": 2080.02,
+        "rpm": 2.214583147171835,
+        "rate_p25": 1383.51,
+        "rate_p75": 2934.29,
+        "rpm_p25": 2.0651434238408823,
+        "rpm_p75": 2.4582210459814586
+      },
+      {
+        "delivery": "Indianapolis",
+        "n": 440,
+        "miles": 705.95,
+        "rate": 1573.13,
+        "rpm": 2.238463801135407,
+        "rate_p25": 959.145,
+        "rate_p75": 2286.95,
+        "rpm_p25": 2.0520195617200603,
+        "rpm_p75": 2.430091590023226
+      },
+      {
+        "delivery": "Jacksonville",
+        "n": 600,
+        "miles": 823.9000000000001,
+        "rate": 1761.8249999999998,
+        "rpm": 2.2067491498737186,
+        "rate_p25": 1118.0049999999999,
+        "rate_p75": 2383.2125,
+        "rpm_p25": 2.021218975655228,
+        "rpm_p75": 2.4084109583185724
+      },
+      {
+        "delivery": "Kansas City",
+        "n": 812,
+        "miles": 796.3,
+        "rate": 1775.365,
+        "rpm": 2.1976910875151265,
+        "rate_p25": 1116.495,
+        "rate_p75": 2348.8450000000003,
+        "rpm_p25": 2.042159452682297,
+        "rpm_p75": 2.3858836949035815
+      },
+      {
+        "delivery": "Las Vegas",
+        "n": 238,
+        "miles": 1880.2,
+        "rate": 3702.715,
+        "rpm": 2.035941846118973,
+        "rate_p25": 2608.5875,
+        "rate_p75": 4281.84,
+        "rpm_p25": 1.8989303933032171,
+        "rpm_p75": 2.2228514910941795
+      },
+      {
+        "delivery": "Lexington",
+        "n": 947,
+        "miles": 607.6,
+        "rate": 1378.61,
+        "rpm": 2.240331940575673,
+        "rate_p25": 956.94,
+        "rate_p75": 2258.21,
+        "rpm_p25": 2.061794591206457,
+        "rpm_p75": 2.467745695081915
+      },
+      {
+        "delivery": "Little Rock",
+        "n": 378,
+        "miles": 811.05,
+        "rate": 1734.34,
+        "rpm": 2.225531161352325,
+        "rate_p25": 1179.1975,
+        "rate_p75": 2602.74,
+        "rpm_p25": 2.0656555349073336,
+        "rpm_p75": 2.448598666915469
+      },
+      {
+        "delivery": "Los Angeles",
+        "n": 769,
+        "miles": 2106.9,
+        "rate": 4061.26,
+        "rpm": 1.9735002503755632,
+        "rate_p25": 3133.96,
+        "rate_p75": 4681.35,
+        "rpm_p25": 1.8537086798891023,
+        "rpm_p75": 2.1367238243699664
+      },
+      {
+        "delivery": "Louisville",
+        "n": 299,
+        "miles": 679.7,
+        "rate": 1493.03,
+        "rpm": 2.2300263554216864,
+        "rate_p25": 947.54,
+        "rate_p75": 2256.25,
+        "rpm_p25": 2.0600691205965944,
+        "rpm_p75": 2.4669449888134487
+      },
+      {
+        "delivery": "Lubbock",
+        "n": 600,
+        "miles": 1131.3,
+        "rate": 2410.9,
+        "rpm": 2.15131704367411,
+        "rate_p25": 1952.0149999999999,
+        "rate_p75": 2999.9975,
+        "rpm_p25": 2.0186302174834667,
+        "rpm_p75": 2.335098124319469
+      },
+      {
+        "delivery": "Madison",
+        "n": 365,
+        "miles": 882.4,
+        "rate": 1877.56,
+        "rpm": 2.1459175695297668,
+        "rate_p25": 1321.95,
+        "rate_p75": 2487.59,
+        "rpm_p25": 2.0029053600536963,
+        "rpm_p75": 2.3132590976925727
+      },
+      {
+        "delivery": "Memphis",
+        "n": 707,
+        "miles": 681.2,
+        "rate": 1569.85,
+        "rpm": 2.285545210667508,
+        "rate_p25": 931.3,
+        "rate_p75": 2456.035,
+        "rpm_p25": 2.0787687858958126,
+        "rpm_p75": 2.5062990683102107
+      },
+      {
+        "delivery": "Milwaukee",
+        "n": 694,
+        "miles": 711.9,
+        "rate": 1569.605,
+        "rpm": 2.209500785559763,
+        "rate_p25": 957.9749999999999,
+        "rate_p75": 2224.715,
+        "rpm_p25": 2.042815526157002,
+        "rpm_p75": 2.3939749172713185
+      },
+      {
+        "delivery": "Mobile",
+        "n": 861,
+        "miles": 803.4,
+        "rate": 1779.12,
+        "rpm": 2.2390317132670297,
+        "rate_p25": 1116.63,
+        "rate_p75": 2435.01,
+        "rpm_p25": 2.04605274610497,
+        "rpm_p75": 2.4411754068716096
+      },
+      {
+        "delivery": "Montgomery",
+        "n": 712,
+        "miles": 828.55,
+        "rate": 1794.5149999999999,
+        "rpm": 2.2304895129726905,
+        "rate_p25": 1086.99,
+        "rate_p75": 2313.2400000000002,
+        "rpm_p25": 2.0674534382990184,
+        "rpm_p75": 2.413608780341624
+      },
+      {
+        "delivery": "Nashville",
+        "n": 878,
+        "miles": 692.4,
+        "rate": 1512.99,
+        "rpm": 2.2671992766795066,
+        "rate_p25": 904.7574999999999,
+        "rate_p75": 2186.9700000000003,
+        "rpm_p25": 2.067657190015896,
+        "rpm_p75": 2.532254732274087
+      },
+      {
+        "delivery": "New Orleans",
+        "n": 293,
+        "miles": 763.6,
+        "rate": 1688.33,
+        "rpm": 2.250166059133252,
+        "rate_p25": 1155.13,
+        "rate_p75": 2607.14,
+        "rpm_p25": 2.0782931476249917,
+        "rpm_p75": 2.4500119703136223
+      },
+      {
+        "delivery": "New York",
+        "n": 655,
+        "miles": 999.7,
+        "rate": 2111.0,
+        "rpm": 2.0720831677923455,
+        "rate_p25": 1531.67,
+        "rate_p75": 3515.69,
+        "rpm_p25": 1.9433968728438593,
+        "rpm_p75": 2.2404407648673397
+      },
+      {
+        "delivery": "Oklahoma City",
+        "n": 917,
+        "miles": 1028.7,
+        "rate": 2215.04,
+        "rpm": 2.178297420829252,
+        "rate_p25": 1782.56,
+        "rate_p75": 2884.66,
+        "rpm_p25": 2.0488470804175747,
+        "rpm_p75": 2.3672038381104685
+      },
+      {
+        "delivery": "Philadelphia",
+        "n": 779,
+        "miles": 985.7,
+        "rate": 2065.76,
+        "rpm": 2.1039406779661016,
+        "rate_p25": 1510.845,
+        "rate_p75": 3381.49,
+        "rpm_p25": 1.9552532719052795,
+        "rpm_p75": 2.2509992133225625
+      },
+      {
+        "delivery": "Phoenix",
+        "n": 853,
+        "miles": 2009.8,
+        "rate": 3914.13,
+        "rpm": 1.9963709442535096,
+        "rate_p25": 2928.91,
+        "rate_p75": 4682.6,
+        "rpm_p25": 1.866084968106872,
+        "rpm_p75": 2.1538856775850994
+      },
+      {
+        "delivery": "Providence",
+        "n": 319,
+        "miles": 1203.6,
+        "rate": 2467.8,
+        "rpm": 2.0668620509546747,
+        "rate_p25": 1955.97,
+        "rate_p75": 3592.525,
+        "rpm_p25": 1.965013350478003,
+        "rpm_p75": 2.2019247497568832
+      },
+      {
+        "delivery": "Raleigh",
+        "n": 509,
+        "miles": 783.0,
+        "rate": 1688.33,
+        "rpm": 2.167228849581791,
+        "rate_p25": 1257.3,
+        "rate_p75": 2883.41,
+        "rpm_p25": 2.0205024460219962,
+        "rpm_p75": 2.3334426741643233
+      },
+      {
+        "delivery": "Reno",
+        "n": 523,
+        "miles": 1951.9,
+        "rate": 3759.21,
+        "rpm": 1.9677574955074248,
+        "rate_p25": 3124.105,
+        "rate_p75": 4371.62,
+        "rpm_p25": 1.85373402745188,
+        "rpm_p75": 2.0982599098459187
+      },
+      {
+        "delivery": "Richmond",
+        "n": 865,
+        "miles": 779.7,
+        "rate": 1685.22,
+        "rpm": 2.133107049608355,
+        "rate_p25": 1170.49,
+        "rate_p75": 3124.78,
+        "rpm_p25": 1.979579601271309,
+        "rpm_p75": 2.3036946671314045
+      },
+      {
+        "delivery": "Salt Lake City",
+        "n": 337,
+        "miles": 1718.3,
+        "rate": 3292.14,
+        "rpm": 2.0252220339853175,
+        "rate_p25": 2341.55,
+        "rate_p75": 4066.74,
+        "rpm_p25": 1.8915482716187493,
+        "rpm_p75": 2.2223365452664816
+      },
+      {
+        "delivery": "San Antonio",
+        "n": 775,
+        "miles": 1086.7,
+        "rate": 2332.32,
+        "rpm": 2.160645218002813,
+        "rate_p25": 1824.005,
+        "rate_p75": 2974.975,
+        "rpm_p25": 2.019057556342715,
+        "rpm_p75": 2.347250808612216
+      },
+      {
+        "delivery": "San Francisco",
+        "n": 366,
+        "miles": 2243.5,
+        "rate": 4337.785,
+        "rpm": 1.959812043054508,
+        "rate_p25": 3568.91,
+        "rate_p75": 4912.9925,
+        "rpm_p25": 1.8551542805722014,
+        "rpm_p75": 2.11391487826216
+      },
+      {
+        "delivery": "Savannah",
+        "n": 429,
+        "miles": 746.5,
+        "rate": 1616.31,
+        "rpm": 2.165574985180794,
+        "rate_p25": 1107.7,
+        "rate_p75": 2477.85,
+        "rpm_p25": 2.032435344827586,
+        "rpm_p75": 2.384486657620986
+      },
+      {
+        "delivery": "Shreveport",
+        "n": 787,
+        "miles": 847.9,
+        "rate": 1841.37,
+        "rpm": 2.235415740329035,
+        "rate_p25": 1220.97,
+        "rate_p75": 2864.685,
+        "rpm_p25": 2.0586156623581875,
+        "rpm_p75": 2.4395032229384306
+      },
+      {
+        "delivery": "St. Louis",
+        "n": 275,
+        "miles": 694.6,
+        "rate": 1568.9,
+        "rpm": 2.2069149952244507,
+        "rate_p25": 1047.2150000000001,
+        "rate_p75": 2322.07,
+        "rpm_p25": 2.0582891647994943,
+        "rpm_p75": 2.4199340425365503
+      },
+      {
+        "delivery": "Syracuse",
+        "n": 752,
+        "miles": 928.35,
+        "rate": 1922.2350000000001,
+        "rpm": 2.0619115623602697,
+        "rate_p25": 1356.8899999999999,
+        "rate_p75": 3289.1575,
+        "rpm_p25": 1.9287626666440785,
+        "rpm_p75": 2.2093010423241517
+      },
+      {
+        "delivery": "Tampa",
+        "n": 424,
+        "miles": 937.2,
+        "rate": 2021.165,
+        "rpm": 2.146954169217727,
+        "rate_p25": 1411.15,
+        "rate_p75": 2748.6499999999996,
+        "rpm_p25": 1.9980981956501642,
+        "rpm_p75": 2.3136468787389757
+      },
+      {
+        "delivery": "Toledo",
+        "n": 580,
+        "miles": 800.1500000000001,
+        "rate": 1670.3200000000002,
+        "rpm": 2.119559396377788,
+        "rate_p25": 1148.5,
+        "rate_p75": 2619.5175,
+        "rpm_p25": 1.9864542543238004,
+        "rpm_p75": 2.295592683447428
+      },
+      {
+        "delivery": "Tucson",
+        "n": 810,
+        "miles": 1796.4,
+        "rate": 3568.5950000000003,
+        "rpm": 2.0283944986387707,
+        "rate_p25": 2496.8500000000004,
+        "rate_p75": 4219.3099999999995,
+        "rpm_p25": 1.903199292065927,
+        "rpm_p75": 2.1975283003057697
+      },
+      {
+        "delivery": "Tulsa",
+        "n": 521,
+        "miles": 788.7,
+        "rate": 1787.82,
+        "rpm": 2.2407587433313574,
+        "rate_p25": 1246.54,
+        "rate_p75": 2582.73,
+        "rpm_p25": 2.0852887394561437,
+        "rpm_p75": 2.4533106047012385
+      },
+      {
+        "delivery": "Washington",
+        "n": 302,
+        "miles": 773.0,
+        "rate": 1706.02,
+        "rpm": 2.108876687904195,
+        "rate_p25": 1183.3925,
+        "rate_p75": 3036.7250000000004,
+        "rpm_p25": 1.9489186772707905,
+        "rpm_p75": 2.314020151093395
+      }
+    ],
+    "month": [
+      {
+        "month": "2025-01",
+        "n": 4918,
+        "miles": 950.8499999999999,
+        "rate": 1915.2,
+        "rpm": 2.0291576557165607,
+        "rate_p25": 1171.125,
+        "rate_p75": 3133.455,
+        "rpm_p25": 1.8858306606505824,
+        "rpm_p75": 2.208257697242046
+      },
+      {
+        "month": "2025-02",
+        "n": 4337,
+        "miles": 966.3,
+        "rate": 1994.25,
+        "rpm": 2.061142796226214,
+        "rate_p25": 1236.64,
+        "rate_p75": 3184.61,
+        "rpm_p25": 1.9136524822695038,
+        "rpm_p75": 2.230179211469534
+      },
+      {
+        "month": "2025-03",
+        "n": 5036,
+        "miles": 954.5999999999999,
+        "rate": 2022.92,
+        "rpm": 2.1392786400606116,
+        "rate_p25": 1248.2849999999999,
+        "rate_p75": 3355.795,
+        "rpm_p25": 1.9771193237228082,
+        "rpm_p75": 2.335788826059445
+      },
+      {
+        "month": "2025-04",
+        "n": 4819,
+        "miles": 956.6,
+        "rate": 2044.24,
+        "rpm": 2.1466988540515386,
+        "rate_p25": 1271.43,
+        "rate_p75": 3340.065,
+        "rpm_p25": 1.9953043507506152,
+        "rpm_p75": 2.3384979302264197
+      },
+      {
+        "month": "2025-05",
+        "n": 4913,
+        "miles": 953.0,
+        "rate": 2065.51,
+        "rpm": 2.1901941557168074,
+        "rate_p25": 1289.34,
+        "rate_p75": 3420.45,
+        "rpm_p25": 2.0430753342754646,
+        "rpm_p75": 2.3856877035199258
+      },
+      {
+        "month": "2025-06",
+        "n": 4783,
+        "miles": 950.7,
+        "rate": 2120.22,
+        "rpm": 2.2478847651180898,
+        "rate_p25": 1322.87,
+        "rate_p75": 3514.11,
+        "rpm_p25": 2.084500695256529,
+        "rpm_p75": 2.4631970197301287
+      },
+      {
+        "month": "2025-07",
+        "n": 4912,
+        "miles": 955.7,
+        "rate": 2059.145,
+        "rpm": 2.1874218297132746,
+        "rate_p25": 1278.92,
+        "rate_p75": 3416.4075000000003,
+        "rpm_p25": 2.0338124687547943,
+        "rpm_p75": 2.3809068850470125
+      },
+      {
+        "month": "2025-08",
+        "n": 4759,
+        "miles": 957.1,
+        "rate": 2015.73,
+        "rpm": 2.120525234741784,
+        "rate_p25": 1241.1,
+        "rate_p75": 3268.3050000000003,
+        "rpm_p25": 1.9694508203032455,
+        "rpm_p75": 2.3080744303425065
+      }
+    ],
+    "week": [
+      {
+        "week": "2024-12-30",
+        "n": 779,
+        "miles": 944.9,
+        "rate": 1866.16,
+        "rpm": 2.0095101258894363,
+        "rate_p25": 1161.565,
+        "rate_p75": 3092.88,
+        "rpm_p25": 1.874842548160117,
+        "rpm_p75": 2.203363113094772
+      },
+      {
+        "week": "2025-01-06",
+        "n": 1151,
+        "miles": 911.8,
+        "rate": 1845.73,
+        "rpm": 2.0330719399931807,
+        "rate_p25": 1132.6,
+        "rate_p75": 3130.3450000000003,
+        "rpm_p25": 1.8798634553698248,
+        "rpm_p75": 2.205184937096896
+      },
+      {
+        "week": "2025-01-13",
+        "n": 1092,
+        "miles": 972.9,
+        "rate": 1973.8249999999998,
+        "rpm": 2.034910527283871,
+        "rate_p25": 1242.7375,
+        "rate_p75": 3139.9175,
+        "rpm_p25": 1.8900637431842615,
+        "rpm_p75": 2.2144087012978835
+      },
+      {
+        "week": "2025-01-20",
+        "n": 1120,
+        "miles": 969.3,
+        "rate": 1939.91,
+        "rpm": 2.025285481414127,
+        "rate_p25": 1146.7375,
+        "rate_p75": 3125.21,
+        "rpm_p25": 1.886059285078431,
+        "rpm_p75": 2.206718388459023
+      },
+      {
+        "week": "2025-01-27",
+        "n": 1102,
+        "miles": 980.5,
+        "rate": 1985.75,
+        "rpm": 2.022855982796717,
+        "rate_p25": 1199.155,
+        "rate_p75": 3247.2825000000003,
+        "rpm_p25": 1.8922579142772415,
+        "rpm_p75": 2.2037705469140416
+      },
+      {
+        "week": "2025-02-03",
+        "n": 1116,
+        "miles": 951.8,
+        "rate": 1952.505,
+        "rpm": 2.048328700377851,
+        "rate_p25": 1259.9175,
+        "rate_p75": 3076.55,
+        "rpm_p25": 1.9111009225460793,
+        "rpm_p75": 2.211539976861176
+      },
+      {
+        "week": "2025-02-10",
+        "n": 1070,
+        "miles": 974.2,
+        "rate": 2019.1999999999998,
+        "rpm": 2.058313934287796,
+        "rate_p25": 1206.4825,
+        "rate_p75": 3309.75,
+        "rpm_p25": 1.902068312698378,
+        "rpm_p75": 2.2455465377978214
+      },
+      {
+        "week": "2025-02-17",
+        "n": 1062,
+        "miles": 958.05,
+        "rate": 1968.855,
+        "rpm": 2.0741502903921254,
+        "rate_p25": 1267.92,
+        "rate_p75": 3087.105,
+        "rpm_p25": 1.9277734177259118,
+        "rpm_p75": 2.2283606801037683
+      },
+      {
+        "week": "2025-02-24",
+        "n": 1096,
+        "miles": 953.8,
+        "rate": 1979.625,
+        "rpm": 2.081587399400113,
+        "rate_p25": 1203.0575,
+        "rate_p75": 3187.8374999999996,
+        "rpm_p25": 1.9346075786781378,
+        "rpm_p75": 2.271638504888254
+      },
+      {
+        "week": "2025-03-03",
+        "n": 1137,
+        "miles": 960.7,
+        "rate": 1995.68,
+        "rpm": 2.106841530054645,
+        "rate_p25": 1245.38,
+        "rate_p75": 3399.13,
+        "rpm_p25": 1.9489889025893958,
+        "rpm_p75": 2.2844828834045017
+      },
+      {
+        "week": "2025-03-10",
+        "n": 1110,
+        "miles": 946.6,
+        "rate": 1978.97,
+        "rpm": 2.1220271657599032,
+        "rate_p25": 1264.4250000000002,
+        "rate_p75": 3287.3725000000004,
+        "rpm_p25": 1.9734680191920888,
+        "rpm_p75": 2.30121995640452
+      },
+      {
+        "week": "2025-03-17",
+        "n": 1107,
+        "miles": 940.0,
+        "rate": 1992.08,
+        "rpm": 2.167468719923003,
+        "rate_p25": 1191.08,
+        "rate_p75": 3329.415,
+        "rpm_p25": 1.9936750553054148,
+        "rpm_p75": 2.37556339096537
+      },
+      {
+        "week": "2025-03-24",
+        "n": 1161,
+        "miles": 962.8,
+        "rate": 2116.95,
+        "rpm": 2.1896036078803705,
+        "rate_p25": 1307.1,
+        "rate_p75": 3426.65,
+        "rpm_p25": 2.02006994250489,
+        "rpm_p75": 2.384797810884767
+      },
+      {
+        "week": "2025-03-31",
+        "n": 1184,
+        "miles": 965.65,
+        "rate": 2073.615,
+        "rpm": 2.117279179840741,
+        "rate_p25": 1311.59,
+        "rate_p75": 3301.1425,
+        "rpm_p25": 1.969611603882355,
+        "rpm_p75": 2.314766446091178
+      },
+      {
+        "week": "2025-04-07",
+        "n": 1079,
+        "miles": 969.4,
+        "rate": 2051.45,
+        "rpm": 2.122719223958734,
+        "rate_p25": 1232.2150000000001,
+        "rate_p75": 3349.715,
+        "rpm_p25": 1.960222946280449,
+        "rpm_p75": 2.3167483154848094
+      },
+      {
+        "week": "2025-04-14",
+        "n": 1156,
+        "miles": 944.45,
+        "rate": 2034.565,
+        "rpm": 2.156920908710817,
+        "rate_p25": 1287.3425,
+        "rate_p75": 3447.3575,
+        "rpm_p25": 2.0069573609325766,
+        "rpm_p75": 2.347520973579095
+      },
+      {
+        "week": "2025-04-21",
+        "n": 1098,
+        "miles": 959.6500000000001,
+        "rate": 2086.7200000000003,
+        "rpm": 2.171415118435336,
+        "rate_p25": 1353.395,
+        "rate_p75": 3359.1425,
+        "rpm_p25": 2.0273847309871416,
+        "rpm_p75": 2.359792200096765
+      },
+      {
+        "week": "2025-04-28",
+        "n": 1134,
+        "miles": 915.8,
+        "rate": 2003.9450000000002,
+        "rpm": 2.1896517758403418,
+        "rate_p25": 1197.79,
+        "rate_p75": 3274.7325,
+        "rpm_p25": 2.0390058781855007,
+        "rpm_p75": 2.3752690038115984
+      },
+      {
+        "week": "2025-05-05",
+        "n": 1085,
+        "miles": 959.4,
+        "rate": 2070.43,
+        "rpm": 2.1663629419467485,
+        "rate_p25": 1385.04,
+        "rate_p75": 3489.51,
+        "rpm_p25": 2.0289631855747556,
+        "rpm_p75": 2.348174863387978
+      },
+      {
+        "week": "2025-05-12",
+        "n": 1071,
+        "miles": 962.2,
+        "rate": 2080.3,
+        "rpm": 2.194662877809352,
+        "rate_p25": 1270.685,
+        "rate_p75": 3500.955,
+        "rpm_p25": 2.0406906687958273,
+        "rpm_p75": 2.3962690116538257
+      },
+      {
+        "week": "2025-05-19",
+        "n": 1108,
+        "miles": 968.75,
+        "rate": 2064.865,
+        "rpm": 2.1802979997771317,
+        "rate_p25": 1287.23,
+        "rate_p75": 3334.5924999999997,
+        "rpm_p25": 2.0442797720295096,
+        "rpm_p75": 2.3788145250045103
+      },
+      {
+        "week": "2025-05-26",
+        "n": 1181,
+        "miles": 944.8,
+        "rate": 2067.32,
+        "rpm": 2.2174342755485275,
+        "rate_p25": 1259.74,
+        "rate_p75": 3416.53,
+        "rpm_p25": 2.0545178974524347,
+        "rpm_p75": 2.408813482122523
+      },
+      {
+        "week": "2025-06-02",
+        "n": 1097,
+        "miles": 973.8,
+        "rate": 2130.42,
+        "rpm": 2.2022496371552975,
+        "rate_p25": 1346.62,
+        "rate_p75": 3538.35,
+        "rpm_p25": 2.0568440908718117,
+        "rpm_p75": 2.40379536237912
+      },
+      {
+        "week": "2025-06-09",
+        "n": 1069,
+        "miles": 933.9,
+        "rate": 2058.31,
+        "rpm": 2.2363039293398255,
+        "rate_p25": 1267.5,
+        "rate_p75": 3529.94,
+        "rpm_p25": 2.0894112837285364,
+        "rpm_p75": 2.4514187626988018
+      },
+      {
+        "week": "2025-06-16",
+        "n": 1175,
+        "miles": 948.7,
+        "rate": 2154.86,
+        "rpm": 2.2657138558748304,
+        "rate_p25": 1314.74,
+        "rate_p75": 3515.435,
+        "rpm_p25": 2.0935312790518985,
+        "rpm_p75": 2.4822703933452015
+      },
+      {
+        "week": "2025-06-23",
+        "n": 1132,
+        "miles": 940.8,
+        "rate": 2133.33,
+        "rpm": 2.2991792578007963,
+        "rate_p25": 1335.09,
+        "rate_p75": 3505.3275000000003,
+        "rpm_p25": 2.116558015615594,
+        "rpm_p75": 2.521428412444278
+      },
+      {
+        "week": "2025-06-30",
+        "n": 1087,
+        "miles": 936.8,
+        "rate": 2048.62,
+        "rpm": 2.2170347830648973,
+        "rate_p25": 1290.07,
+        "rate_p75": 3448.6,
+        "rpm_p25": 2.0608041958182994,
+        "rpm_p75": 2.4088101181742996
+      },
+      {
+        "week": "2025-07-07",
+        "n": 1163,
+        "miles": 937.7,
+        "rate": 2054.27,
+        "rpm": 2.193774735265804,
+        "rate_p25": 1245.435,
+        "rate_p75": 3386.165,
+        "rpm_p25": 2.0483261389665453,
+        "rpm_p75": 2.3984769040425182
+      },
+      {
+        "week": "2025-07-14",
+        "n": 1063,
+        "miles": 969.2,
+        "rate": 2116.32,
+        "rpm": 2.206024368231047,
+        "rate_p25": 1285.295,
+        "rate_p75": 3492.5550000000003,
+        "rpm_p25": 2.061655572502835,
+        "rpm_p75": 2.3895464081012467
+      },
+      {
+        "week": "2025-07-21",
+        "n": 1097,
+        "miles": 977.1,
+        "rate": 2079.76,
+        "rpm": 2.1641770272777885,
+        "rate_p25": 1335.43,
+        "rate_p75": 3363.73,
+        "rpm_p25": 1.998785090213514,
+        "rpm_p75": 2.363973841123293
+      },
+      {
+        "week": "2025-07-28",
+        "n": 1112,
+        "miles": 947.25,
+        "rate": 1993.1399999999999,
+        "rpm": 2.131109563629352,
+        "rate_p25": 1237.3174999999999,
+        "rate_p75": 3325.555,
+        "rpm_p25": 1.9713828283037258,
+        "rpm_p75": 2.314379598654459
+      },
+      {
+        "week": "2025-08-04",
+        "n": 1067,
+        "miles": 910.5,
+        "rate": 1925.82,
+        "rpm": 2.1197857592942664,
+        "rate_p25": 1201.495,
+        "rate_p75": 3171.49,
+        "rpm_p25": 1.9717627809405713,
+        "rpm_p75": 2.3208298077066702
+      },
+      {
+        "week": "2025-08-11",
+        "n": 1066,
+        "miles": 973.15,
+        "rate": 2049.24,
+        "rpm": 2.118866009205247,
+        "rate_p25": 1288.48,
+        "rate_p75": 3268.1425,
+        "rpm_p25": 1.9751631637234783,
+        "rpm_p75": 2.302448388967977
+      },
+      {
+        "week": "2025-08-18",
+        "n": 1067,
+        "miles": 962.2,
+        "rate": 2029.95,
+        "rpm": 2.1208846025939474,
+        "rate_p25": 1239.2350000000001,
+        "rate_p75": 3247.69,
+        "rpm_p25": 1.9654480177971827,
+        "rpm_p75": 2.3155281431267594
+      },
+      {
+        "week": "2025-08-25",
+        "n": 1083,
+        "miles": 969.2,
+        "rate": 2069.16,
+        "rpm": 2.1217383281048163,
+        "rate_p25": 1248.255,
+        "rate_p75": 3389.75,
+        "rpm_p25": 1.9697578218829719,
+        "rpm_p75": 2.2977944692848338
+      }
+    ],
+    "weekday": [
+      {
+        "weekday": "Friday",
+        "n": 5558,
+        "miles": 943.45,
+        "rate": 2016.665,
+        "rpm": 2.1528705002582145,
+        "rate_p25": 1261.7225,
+        "rate_p75": 3352.765,
+        "rpm_p25": 1.9950989065891056,
+        "rpm_p75": 2.3501837940326795
+      },
+      {
+        "weekday": "Monday",
+        "n": 5376,
+        "miles": 954.1,
+        "rate": 2020.115,
+        "rpm": 2.1232748543621405,
+        "rate_p25": 1223.585,
+        "rate_p75": 3318.56,
+        "rpm_p25": 1.966904490146723,
+        "rpm_p75": 2.319644337348694
+      },
+      {
+        "weekday": "Saturday",
+        "n": 5487,
+        "miles": 969.1,
+        "rate": 2039.42,
+        "rpm": 2.1238068310337024,
+        "rate_p25": 1270.0500000000002,
+        "rate_p75": 3331.8,
+        "rpm_p25": 1.9690426701411243,
+        "rpm_p75": 2.3208710657936225
+      },
+      {
+        "weekday": "Sunday",
+        "n": 5566,
+        "miles": 963.05,
+        "rate": 2017.635,
+        "rpm": 2.12290698640481,
+        "rate_p25": 1221.7225,
+        "rate_p75": 3300.185,
+        "rpm_p25": 1.95835231333737,
+        "rpm_p75": 2.3185947923083297
+      },
+      {
+        "weekday": "Thursday",
+        "n": 5511,
+        "miles": 949.9,
+        "rate": 2037.23,
+        "rpm": 2.1679504504504505,
+        "rate_p25": 1278.125,
+        "rate_p75": 3374.325,
+        "rpm_p25": 2.0066814968546574,
+        "rpm_p75": 2.3610393282260267
+      },
+      {
+        "weekday": "Tuesday",
+        "n": 5371,
+        "miles": 950.7,
+        "rate": 2016.87,
+        "rpm": 2.136199217168309,
+        "rate_p25": 1238.775,
+        "rate_p75": 3319.8100000000004,
+        "rpm_p25": 1.984282397141647,
+        "rpm_p75": 2.3370037270837525
+      },
+      {
+        "weekday": "Wednesday",
+        "n": 5608,
+        "miles": 955.1,
+        "rate": 2046.3,
+        "rpm": 2.1593957182451096,
+        "rate_p25": 1282.995,
+        "rate_p75": 3316.8225,
+        "rpm_p25": 2.0052179896811513,
+        "rpm_p75": 2.352942450849211
+      }
+    ],
+    "high_rate": {
+      "strictly_above_p99": 385,
+      "median_distance": 2926.7,
+      "haul_counts": {
+        "2,000+": 271,
+        "1,000\u20131,499": 50,
+        "1,500\u20131,999": 34,
+        "500\u2013999": 30,
+        "<250": 0,
+        "250\u2013499": 0
+      }
+    },
+    "high_rpm": {
+      "strictly_above_p99": 385,
+      "median_distance": 574.8,
+      "haul_counts": {
+        "<250": 145,
+        "500\u2013999": 83,
+        "1,000\u20131,499": 56,
+        "250\u2013499": 37,
+        "1,500\u20131,999": 34,
+        "2,000+": 30
+      }
+    }
+  }
+}

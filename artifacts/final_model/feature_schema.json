@@ -1,0 +1,39 @@
+{
+  "features": [
+    "distance",
+    "log_distance",
+    "sqrt_distance",
+    "equipment",
+    "weight",
+    "weight_distance",
+    "weight_missing",
+    "weight_nonpositive",
+    "pickup",
+    "delivery"
+  ],
+  "categorical_features": [
+    "equipment",
+    "pickup",
+    "delivery"
+  ],
+  "transformed_dtypes": {
+    "distance": "float64",
+    "log_distance": "float64",
+    "sqrt_distance": "float64",
+    "equipment": "string",
+    "weight": "float64",
+    "weight_distance": "float64",
+    "weight_missing": "int8",
+    "weight_nonpositive": "int8",
+    "pickup": "string",
+    "delivery": "string"
+  },
+  "required_raw_columns": [
+    "pickup",
+    "delivery",
+    "distance",
+    "equipment",
+    "weight",
+    "date"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "frozen_at_utc": "2026-12-16T11:10:51.876986+00:00",
+  "development_evidence_sha256": "a4937f8bdf56790def1fcd0cc50b3e2241455655ebbb4744d71c0c6b93d24c56",
+  "experiment": "cat_core_rpm",
+  "model_family": "CatBoostRegressor",
+  "feature_group": "A",
+  "features": [
+    "distance",
+    "log_distance",
+    "sqrt_distance",
+    "equipment",
+    "weight",
+    "weight_distance",
+    "weight_missing",
+    "weight_nonpositive",
+    "pickup",
+    "delivery"
+  ],
+  "categorical_features": [
+    "equipment",
+    "pickup",
+    "delivery"
+  ],
+  "selection_rule": "Lowest equally weighted chronological development MAE among eligible experiments. Check city stress and December parity before advancement.",
+  "development_evidence": {
+    "may_june": {
+      "metrics": {
+        "rows": 9696,
+        "mae": 167.38648930825747,
+        "rmse": 651.3026638409358,
+        "median_ae": 87.65551444534947,
+        "mape_pct": 6.840730060534328,
+        "wape_pct": 6.807376261414347,
+        "r2": 0.8227630395554084,
+        "mean_signed_error": -140.60731548048545
+      },
+      "best_iteration": 33,
+      "december_max_absolute_prediction_change": 0.0
+    },
+    "july_august": {
+      "metrics": {
+        "rows": 9671,
+        "mae": 114.69829185008757,
+        "rmse": 624.2347367533037,
+        "median_ae": 44.21536241512604,
+        "mape_pct": 5.002102988104653,
+        "wape_pct": 4.824542703061106,
+        "r2": 0.8246258277911462,
+        "mean_signed_error": -22.000270577786914
+      },
+      "best_iteration": 90,
+      "december_max_absolute_prediction_change": 0.0
+    },
+    "city_stress": {
+      "metrics": {
+        "rows": 2524,
+        "mae": 111.48073629265828,
+        "rmse": 452.5816300508449,
+        "median_ae": 57.298912038188746,
+        "mape_pct": 5.389928428235105,
+        "wape_pct": 4.604993771665302,
+        "r2": 0.8980094158750993,
+        "mean_signed_error": 11.414425109723913
+      },
+      "best_iteration": 33,
+      "december_max_absolute_prediction_change": 0.0
+    }
+  },
+  "training_dates": [
+    "2025-01-01",
+    "2025-08-31"
+  ],
+  "holdout_dates": [
+    "2025-09-01",
+    "2025-10-31"
+  ],
+  "cleaning": {
+    "negative_weight_policy": "missing",
+    "include_market_index": false,
+    "include_quote_signal": false,
+    "use_supplied_coordinates": false
+  },
+  "cleaning_notes": "Fit the weight median and categorical vocabularies on January-August only. Keep missing and non-positive weight flags. Map unseen categories to the explicit unknown token.",
+  "target": "posted_rate / positive road miles; multiply predicted RPM by road miles and floor finite predictions at 0.01 USD.",
+  "parameters": {
+    "iterations": 90,
+    "depth": 6,
+    "learning_rate": 0.1,
+    "loss_function": "RMSE",
+    "eval_metric": "MAE",
+    "l2_leaf_reg": 5,
+    "random_seed": 42,
+    "thread_count": 3,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "iteration_rule": "Use the 90 trees selected on July-August, the latest development fold with the largest development training partition. Fit fixed rounds without an evaluation set.",
+  "sample_weights": "uniform",
+  "ensemble": null,
+  "fallback": "For invalid road miles or a non-finite model output, use the training equipment median RPM times valid miles. Fall back to global RPM for unknown equipment and training median posted rate for invalid distance.",
+  "metrics": {
+    "primary": "mae",
+    "secondary": [
+      "rmse",
+      "median_ae",
+      "mape_pct",
+      "wape_pct",
+      "r2",
+      "mean_signed_error"
+    ]
+  },
+  "error_slices": {
+    "high_value": "at or above January-August posted_rate p95",
+    "extreme": "at or above January-August posted_rate p99",
+    "bias_sign": "prediction minus actual"
+  },
+  "baselines": [
+    "median",
+    "rpm",
+    "equipment_rpm"
+  ],
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "catboost": "1.2.10",
+    "xgboost": "3.2.0"
+  }
+}

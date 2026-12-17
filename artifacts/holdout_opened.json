@@ -1,0 +1,6 @@
+{
+  "opened_at_utc": "2026-12-16T11:11:43.955328+00:00",
+  "frozen_config_sha256": "56d84af8c2bd01fe8d06f17cfe2a6d4f7e6cf282d96f7a21166e31ad855d1c35",
+  "training_rows": 38477,
+  "evaluation_rows": 9523
+}

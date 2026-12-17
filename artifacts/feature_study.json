@@ -1,0 +1,478 @@
+{
+  "estimator": "Fixed Ridge alpha=10, LSQR, one-hot categorical inputs, fold-local median and scaling",
+  "development": {
+    "may_june": {
+      "train_rows": 19110,
+      "evaluation_rows": 9696,
+      "train_from_to": [
+        "2025-01-01",
+        "2025-04-30"
+      ],
+      "evaluation_from_to": [
+        "2025-05-01",
+        "2025-06-30"
+      ],
+      "december_feature_and_prediction_parity_rows": 9696,
+      "scores": {
+        "distance_only": {
+          "rows": 9696,
+          "mae": 217.86095307481392,
+          "rmse": 677.5074119985004
+        },
+        "all_safe_groups": {
+          "rows": 9696,
+          "mae": 154.5396477496635,
+          "rmse": 646.0648168803009,
+          "slices": {
+            "month": {
+              "2025-05": {
+                "rows": 4913,
+                "mae": 137.89298269607966,
+                "rmse": 568.6513907358003
+              },
+              "2025-06": {
+                "rows": 4783,
+                "mae": 171.63876240746347,
+                "rmse": 716.9316100777299
+              }
+            },
+            "equipment": {
+              "Dry Van": {
+                "rows": 5519,
+                "mae": 109.29375982107196,
+                "rmse": 607.1939188506828
+              },
+              "Flatbed": {
+                "rows": 1745,
+                "mae": 197.37141681483536,
+                "rmse": 745.4593238506878
+              },
+              "Reefer": {
+                "rows": 2432,
+                "mae": 226.48480336609927,
+                "rmse": 654.760272478278
+              }
+            },
+            "haul": {
+              "[0.0, 250.0)": {
+                "rows": 578,
+                "mae": 117.54218237576505,
+                "rmse": 179.09177980018382
+              },
+              "[250.0, 500.0)": {
+                "rows": 1495,
+                "mae": 107.4282749504066,
+                "rmse": 234.0398912118967
+              },
+              "[500.0, 1000.0)": {
+                "rows": 3081,
+                "mae": 104.27415984880376,
+                "rmse": 442.1425587819883
+              },
+              "[1000.0, 2000.0)": {
+                "rows": 3010,
+                "mae": 161.54739998884807,
+                "rmse": 714.3342002206974
+              },
+              "[2000.0, inf)": {
+                "rows": 1532,
+                "mae": 301.79204416193863,
+                "rmse": 1086.486397256522
+              }
+            },
+            "city_support": {
+              "seen": {
+                "rows": 9696,
+                "mae": 154.5396477496635,
+                "rmse": 646.0648168803009
+              }
+            },
+            "lane_support": {
+              "seen": {
+                "rows": 9519,
+                "mae": 153.92071050593333,
+                "rmse": 646.018134683467
+              },
+              "unseen": {
+                "rows": 177,
+                "mae": 187.8258829082369,
+                "rmse": 648.5704202172026
+              }
+            }
+          }
+        },
+        "without_nonlinear_distance": {
+          "rows": 9696,
+          "mae": 159.25756188321188,
+          "rmse": 647.2808745373045
+        },
+        "without_equipment": {
+          "rows": 9696,
+          "mae": 197.55479975746877,
+          "rmse": 661.4467541279153
+        },
+        "without_weight": {
+          "rows": 9696,
+          "mae": 167.32431374291485,
+          "rmse": 648.5709595591259
+        },
+        "without_city": {
+          "rows": 9696,
+          "mae": 151.99680268362962,
+          "rmse": 645.2084518101722
+        },
+        "without_lane": {
+          "rows": 9696,
+          "mae": 148.59501443583125,
+          "rmse": 642.0364966836539
+        },
+        "without_coordinates": {
+          "rows": 9696,
+          "mae": 154.56460707685116,
+          "rmse": 646.141925850744
+        },
+        "without_coordinate_differences": {
+          "rows": 9696,
+          "mae": 154.53777827406537,
+          "rmse": 646.0637610430932
+        },
+        "without_geographic_distance": {
+          "rows": 9696,
+          "mae": 154.10150640177054,
+          "rmse": 646.0903927838899
+        },
+        "without_weekday": {
+          "rows": 9696,
+          "mae": 154.44835817605053,
+          "rmse": 646.1378949729229
+        },
+        "without_cyclical_calendar": {
+          "rows": 9696,
+          "mae": 199.58409915953868,
+          "rmse": 662.8278845057649
+        },
+        "without_holiday": {
+          "rows": 9696,
+          "mae": 154.47208738953978,
+          "rmse": 646.1139026324831
+        }
+      },
+      "absolute_weight": {
+        "rows": 9696,
+        "mae": 154.39285889581714,
+        "rmse": 646.2533072898067
+      },
+      "negative_weight_slice": {
+        "missing_policy": {
+          "rows": 70,
+          "mae": 359.48861209979725,
+          "rmse": 1402.4581223637626
+        },
+        "absolute_policy": {
+          "rows": 70,
+          "mae": 343.42891393054765,
+          "rmse": 1415.8128278998388
+        }
+      }
+    },
+    "july_august": {
+      "train_rows": 28806,
+      "evaluation_rows": 9671,
+      "train_from_to": [
+        "2025-01-01",
+        "2025-06-30"
+      ],
+      "evaluation_from_to": [
+        "2025-07-01",
+        "2025-08-31"
+      ],
+      "december_feature_and_prediction_parity_rows": 9671,
+      "scores": {
+        "distance_only": {
+          "rows": 9671,
+          "mae": 189.06793381608287,
+          "rmse": 644.6549769621305
+        },
+        "all_safe_groups": {
+          "rows": 9671,
+          "mae": 203.36578510311276,
+          "rmse": 641.5769550607923,
+          "slices": {
+            "month": {
+              "2025-07": {
+                "rows": 4912,
+                "mae": 187.65270989486996,
+                "rmse": 643.216702988438
+              },
+              "2025-08": {
+                "rows": 4759,
+                "mae": 219.5840295710448,
+                "rmse": 639.8800830839496
+              }
+            },
+            "equipment": {
+              "Dry Van": {
+                "rows": 5502,
+                "mae": 189.87396757622764,
+                "rmse": 684.8930298399824
+              },
+              "Flatbed": {
+                "rows": 1742,
+                "mae": 210.2344888611589,
+                "rmse": 449.0301844767671
+              },
+              "Reefer": {
+                "rows": 2427,
+                "mae": 229.0216145577504,
+                "rmse": 657.3349966565678
+              }
+            },
+            "haul": {
+              "[0.0, 250.0)": {
+                "rows": 533,
+                "mae": 140.14042903846038,
+                "rmse": 183.1617170170543
+              },
+              "[250.0, 500.0)": {
+                "rows": 1549,
+                "mae": 148.25021024442657,
+                "rmse": 226.58677123760424
+              },
+              "[500.0, 1000.0)": {
+                "rows": 3006,
+                "mae": 175.44231257012305,
+                "rmse": 378.4977463975191
+              },
+              "[1000.0, 2000.0)": {
+                "rows": 3095,
+                "mae": 240.19549904986292,
+                "rmse": 876.3022475094482
+              },
+              "[2000.0, inf)": {
+                "rows": 1488,
+                "mae": 263.19316010818,
+                "rmse": 850.3905600621889
+              }
+            },
+            "city_support": {
+              "seen": {
+                "rows": 9671,
+                "mae": 203.36578510311276,
+                "rmse": 641.5769550607923
+              }
+            },
+            "lane_support": {
+              "seen": {
+                "rows": 9619,
+                "mae": 203.67034418422065,
+                "rmse": 643.1819407916512
+              },
+              "unseen": {
+                "rows": 52,
+                "mae": 147.02821200355655,
+                "rmse": 173.74406416944123
+              }
+            }
+          }
+        },
+        "without_nonlinear_distance": {
+          "rows": 9671,
+          "mae": 202.31537357089172,
+          "rmse": 642.3651486285468
+        },
+        "without_equipment": {
+          "rows": 9671,
+          "mae": 232.34575287569962,
+          "rmse": 651.6987011705411
+        },
+        "without_weight": {
+          "rows": 9671,
+          "mae": 208.4178775687806,
+          "rmse": 645.535551989671
+        },
+        "without_city": {
+          "rows": 9671,
+          "mae": 203.13933238862,
+          "rmse": 641.2823868212408
+        },
+        "without_lane": {
+          "rows": 9671,
+          "mae": 200.20125470829197,
+          "rmse": 633.5306562726004
+        },
+        "without_coordinates": {
+          "rows": 9671,
+          "mae": 203.64072840351412,
+          "rmse": 641.6359138115674
+        },
+        "without_coordinate_differences": {
+          "rows": 9671,
+          "mae": 203.38220488056675,
+          "rmse": 641.5849505452959
+        },
+        "without_geographic_distance": {
+          "rows": 9671,
+          "mae": 203.05003098619906,
+          "rmse": 641.4310098063949
+        },
+        "without_weekday": {
+          "rows": 9671,
+          "mae": 203.3047614507935,
+          "rmse": 641.5146857737767
+        },
+        "without_cyclical_calendar": {
+          "rows": 9671,
+          "mae": 147.3720732141846,
+          "rmse": 633.692465517439
+        },
+        "without_holiday": {
+          "rows": 9671,
+          "mae": 203.6179786245915,
+          "rmse": 641.6273799513252
+        }
+      },
+      "absolute_weight": {
+        "rows": 9671,
+        "mae": 203.4977671695415,
+        "rmse": 641.6183003738006
+      },
+      "negative_weight_slice": {
+        "missing_policy": {
+          "rows": 37,
+          "mae": 248.59847604887074,
+          "rmse": 363.3979222507233
+        },
+        "absolute_policy": {
+          "rows": 37,
+          "mae": 230.77530647250313,
+          "rmse": 343.9328710580056
+        }
+      }
+    }
+  },
+  "cold_start": {
+    "train_rows": 21284,
+    "evaluation_rows": 2524,
+    "train_from_to": [
+      "2025-01-01",
+      "2025-06-30"
+    ],
+    "evaluation_from_to": [
+      "2025-07-01",
+      "2025-08-31"
+    ],
+    "december_feature_and_prediction_parity_rows": 2524,
+    "scores": {
+      "distance_only": {
+        "rows": 2524,
+        "mae": 175.53912938646098,
+        "rmse": 475.2191878956563
+      },
+      "all_safe_groups": {
+        "rows": 2524,
+        "mae": 277.99200310845634,
+        "rmse": 525.6479709738082
+      },
+      "without_nonlinear_distance": {
+        "rows": 2524,
+        "mae": 321.92855879900407,
+        "rmse": 560.6157626034897
+      },
+      "without_equipment": {
+        "rows": 2524,
+        "mae": 283.4172866019234,
+        "rmse": 528.2499762668076
+      },
+      "without_weight": {
+        "rows": 2524,
+        "mae": 289.06059336839155,
+        "rmse": 535.4279141314196
+      },
+      "without_city": {
+        "rows": 2524,
+        "mae": 279.70665475167254,
+        "rmse": 526.0805544324892
+      },
+      "without_lane": {
+        "rows": 2524,
+        "mae": 275.38027102852686,
+        "rmse": 524.0515956933871
+      },
+      "without_coordinates": {
+        "rows": 2524,
+        "mae": 276.5653097881343,
+        "rmse": 525.19580356586
+      },
+      "without_coordinate_differences": {
+        "rows": 2524,
+        "mae": 278.08004099414836,
+        "rmse": 525.7045857414554
+      },
+      "without_geographic_distance": {
+        "rows": 2524,
+        "mae": 187.59262134478115,
+        "rmse": 470.96144481525255
+      },
+      "without_weekday": {
+        "rows": 2524,
+        "mae": 278.5875179123762,
+        "rmse": 525.921253774357
+      },
+      "without_cyclical_calendar": {
+        "rows": 2524,
+        "mae": 263.69902298139243,
+        "rmse": 532.4048001143008
+      },
+      "without_holiday": {
+        "rows": 2524,
+        "mae": 278.5205081175411,
+        "rmse": 525.900787816053
+      }
+    },
+    "absolute_weight": {
+      "rows": 2524,
+      "mae": 277.4841225702874,
+      "rmse": 525.2577939488881
+    },
+    "negative_weight_slice": {
+      "missing_policy": {
+        "rows": 6,
+        "mae": 321.2223321582877,
+        "rmse": 348.5867828991199
+      },
+      "absolute_policy": {
+        "rows": 6,
+        "mae": 324.55570730845903,
+        "rmse": 340.40398657936146
+      }
+    },
+    "withheld_cities": [
+      "Bakersfield",
+      "Hartford",
+      "Memphis",
+      "New York",
+      "San Antonio",
+      "Toledo",
+      "Tulsa",
+      "Washington"
+    ],
+    "removed_training_rows": 7522
+  },
+  "locked_partition_features_only": {
+    "train_rows": 38477,
+    "evaluation_rows": 9523
+  },
+  "inference_checks": {
+    "december_rows": 31,
+    "validation_rows": 12000,
+    "december_coordinate_endpoints_complete": 31,
+    "optional_missing_full": {
+      "market_index": 69,
+      "quote_signal": 0
+    },
+    "optional_missing_reduced": {
+      "market_index": 9671,
+      "quote_signal": 9671
+    }
+  }
+}
